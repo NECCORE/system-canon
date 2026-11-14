@@ -54,7 +54,9 @@ Reserved.
 
 # 500 — Engineering
 
-Reserved.
+| ID | Title | Status |
+|----|-------|--------|
+| SC-016 | Канон интеграции и синхронизации репозиториев | CANONICAL |
 
 ---
 
