@@ -6,6 +6,22 @@ This project follows a deterministic documentation lifecycle. Every published re
 
 ---
 
+# Unreleased
+
+## Added
+
+- SC-017 — Канон создания веток для документации.
+
+## Removed
+
+- UNIVERSAL_CI_CONTROL_CANON.md — универсальный канон обязательного управления CI через CONTROL_FLAG=1 удалён из состава System Canon.
+
+## Changed
+
+- DOCUMENT_INDEX.md updated to include SC-017.
+
+---
+
 # Version 0.1.0
 
 **Status:** Initial Public Repository
