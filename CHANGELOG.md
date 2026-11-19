@@ -10,7 +10,7 @@ This project follows a deterministic documentation lifecycle. Every published re
 
 ## Added
 
-- SC-017 — Канон создания веток для документации.
+- SC-017 — Канон ведения, согласованности и сохранности документации.
 
 ## Removed
 
@@ -18,7 +18,9 @@ This project follows a deterministic documentation lifecycle. Every published re
 
 ## Changed
 
-- DOCUMENT_INDEX.md updated to include SC-017.
+- SC-017 version 1.1.0: закреплено единственное нормативное место документации — удалённая ветка main; введены обязательные проверки согласованности, актуальности, индекса и подтверждения публикации.
+- SC-016 version 1.1.0: добавлена прямая нормативная связь со SC-017.
+- DOCUMENT_INDEX.md актуализирован в соответствии с названием и версией SC-017.
 
 ---
 
