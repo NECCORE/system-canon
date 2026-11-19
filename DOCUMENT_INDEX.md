@@ -18,13 +18,12 @@ Only documents located in the `/docs` directory are considered canonical.
 
 | ID | Title | Status |
 |----|-------|--------|
-| SC-000 | Cover | Planned |
-| SC-001 | Manifest | Planned |
-| SC-002 | Principles | Planned |
-| SC-003 | Glossary | Planned |
-| SC-004 | Document Template | Planned |
-| SC-005 | Terminology | Planned |
-| SC-010 | Publication & Release Lifecycle | Planned |
+| SC-000 | Cover | CANONICAL |
+| SC-001 | Manifest | CANONICAL |
+| SC-002 | Constitution | CANONICAL |
+| SC-003 | Glossary | CANONICAL |
+| SC-004 | Document Template | CANONICAL |
+| SC-005 | Terminology | CANONICAL |
 
 ---
 
@@ -54,10 +53,11 @@ Reserved.
 
 # 500 — Engineering
 
-| ID | Title | Status |
-|----|-------|--------|
-| SC-016 | Канон интеграции и синхронизации репозиториев | CANONICAL |
-| SC-017 | Канон ведения, согласованности и сохранности документации | CANONICAL |
+| ID | Title | Status | Version |
+|----|-------|--------|---------|
+| SC-016 | Канон интеграции и синхронизации репозиториев | CANONICAL | 1.1.0 |
+| SC-017 | Канон ведения, согласованности и сохранности документации | CANONICAL | 1.1.0 |
+| SC-018 | Канон пересмотра архитектурных и инженерных решений | CANONICAL | 1.0.0 |
 
 ---
 

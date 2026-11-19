@@ -3,7 +3,7 @@
 **Document ID:** SC-002  
 **Title:** System Canon Constitution  
 **Status:** CANONICAL  
-**Version:** 1.0.0  
+**Version:** 1.1.0  
 **Language:** English  
 **Category:** Foundation  
 **Authority:** Supreme Governing Document
@@ -69,7 +69,7 @@ System Canon shall always uphold the following principles:
 - Architectural Simplicity
 - Maximum Development Potential
 
-These principles constitute the immutable philosophical foundation of the project.
+These principles constitute the immutable philosophical foundation of the project. Their concrete interpretations, technical expressions, implementations, and means of realization remain subject to evidence-based review under Article XV and SC-018.
 
 ---
 
@@ -80,6 +80,8 @@ Every component of the System Canon shall be designed to maximize its long-term 
 Artificial architectural limitations shall not be introduced unless they are technically necessary.
 
 All design decisions should favor future extensibility without compromising canonical consistency.
+
+No specific architecture, technology, algorithm, data structure, formula, or implementation is permanently privileged by this Article. Such decisions remain reviewable under Article XV and SC-018.
 
 ---
 
@@ -103,6 +105,8 @@ Every canonical modification shall:
 - maintain reproducibility;
 - document its rationale;
 - respect constitutional principles.
+
+Technical, architectural, mathematical, methodological, and implementation decisions shall remain open to review. Their prior approval, publication, deployment, cost, or duration of use shall not make them immune from reconsideration. Evidence-based review and replacement are governed by SC-018.
 
 No modification may contradict this Constitution.
 
@@ -162,6 +166,8 @@ Every amendment shall:
 
 Constitutional amendments shall be exceptional events.
 
+The exceptional nature of constitutional amendments shall not be interpreted as a restriction on routine evidence-based review of subordinate technical, architectural, mathematical, methodological, or implementation decisions.
+
 ---
 
 # Article XII — Independence
@@ -191,6 +197,8 @@ Canonical documents remain part of the historical record.
 
 Superseded documents are archived rather than removed.
 
+Historical preservation does not grant superseded documents or decisions continuing normative authority. The currently effective version governs, subject to the canonical hierarchy and revision procedures.
+
 ---
 
 # Article XIV — Final Provisions
@@ -203,10 +211,26 @@ In the event of any conflict between documents, this Constitution prevails.
 
 ---
 
+# Article XV — Principle of Evidence-Based Revisability
+
+No technical, architectural, mathematical, methodological, organizational, or implementation decision is immutable solely because it was previously adopted, approved, published, implemented, or used.
+
+Every such decision may be reviewed when relevant evidence, new requirements, changed conditions, identified limitations, or a credible alternative justify reconsideration.
+
+When an alternative is demonstrated to serve the system's objectives better under relevant and comparable conditions, it shall be eligible for replacement through the applicable documented revision process.
+
+Review shall distinguish evidence from assumptions, account for material transition consequences, and preserve historical traceability. Neither preservation of the status quo nor change for its own sake is a sufficient objective.
+
+The detailed mandatory procedure is established by SC-018 — Canon of Review of Architectural and Engineering Decisions.
+
+This Article does not make the constitutional principles in Article IV optional. It requires that their concrete technical realization remain revisable and that no implementation choice be elevated into an untouchable principle.
+
+---
+
 **Authority:** Dextr Group
 
 **Document Status:** CANONICAL
 
-**Version:** 1.0.0
+**Version:** 1.1.0
 
 © Dextr Group
