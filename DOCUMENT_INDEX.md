@@ -10,9 +10,9 @@
 |---|---|---|---|---|
 | SC-000 | System Canon — Обложка | CANONICAL | 1.1.1 | [SC-000](docs/SC-000_SYSTEM_CANON.md) |
 | SC-001 | Манифест System Canon | CANONICAL | 1.1.0 | [SC-001](docs/SC-001_MANIFEST.md) |
-| SC-002 | Конституция System Canon | CANONICAL | 1.2.0 | [SC-002](docs/SC-002_CONSTITUTION.md) |
+| SC-002 | Конституция System Canon | CANONICAL | 1.3.0 | [SC-002](docs/SC-002_CONSTITUTION.md) |
 | SC-003 | Глоссарий System Canon | CANONICAL | 1.1.1 | [SC-003](docs/SC-003_GLOSSARY.md) |
-| SC-004 | Шаблон документа | CANONICAL | 1.1.0 | [SC-004](docs/SC-004_DOCUMENT%20TEMPLATE.md) |
+| SC-004 | Шаблон документа | CANONICAL | 1.2.0 | [SC-004](docs/SC-004_DOCUMENT%20TEMPLATE.md) |
 | SC-005 | Терминология | CANONICAL | 1.1.0 | [SC-005](docs/SC-005_TERMINOLOGY.md) |
 
 ## 2. Теория ядра
