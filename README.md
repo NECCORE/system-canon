@@ -1,197 +1,101 @@
 # System Canon
 
-> A formal foundation for deterministic scientific, engineering, and computational systems.
+> Открытая технологически независимая спецификация для формального описания научных, инженерных, вычислительных и детерминированных систем.
 
----
+## Назначение
 
-## Overview
+**System Canon (SC)** устанавливает общую каноническую основу для описания понятий, определений, принципов, моделей, архитектур, требований и формальных знаний.
 
-**System Canon (SC)** is an open specification that defines a unified framework for describing scientific, engineering, computational, and deterministic systems.
+System Canon не заменяет языки программирования, программные платформы, инженерные методологии или предметные стандарты. Он отделяет содержание знания и нормативные требования от конкретной реализации.
 
-Rather than introducing another programming language or software framework, System Canon establishes a common architectural language for expressing concepts, definitions, principles, models, specifications, and formal knowledge.
+Основная цель — обеспечить однозначность, воспроизводимость, совместимость и долговременное сохранение инженерных и научных знаний.
 
-The project is designed to be technology-independent, implementation-independent, and platform-neutral.
+## Основные принципы
 
----
+- Технологическая и реализационная независимость.
+- Детерминированность и однозначность.
+- Каноническая целостность и прослеживаемость.
+- Воспроизводимость и проверяемость.
+- Простота без искусственного ограничения развития.
+- Открытость и долговременная совместимость.
+- Пересматриваемость технических решений на основании доказательств.
 
-## Objectives
+## Состояние проекта
 
-System Canon aims to:
+**Стадия:** активное развитие базовой спецификации.
 
-- establish a unified canonical documentation standard;
-- provide deterministic and reproducible specifications;
-- improve interoperability between independent projects;
-- separate concepts from implementations;
-- create a stable foundation for long-term scientific and engineering development.
+В репозитории опубликованы фундаментальные документы SC-000–SC-005 и инженерные каноны SC-016–SC-018. Статусы и версии нормативных документов отражаются в [DOCUMENT_INDEX.md](DOCUMENT_INDEX.md).
 
----
+Наличие опубликованного документа не означает завершённость всей спецификации или готовность стабильного выпуска 1.0.0.
 
-## Repository Structure
+## Структура репозитория
 
 ```text
 system-canon/
-│
-├── docs/
-│   ├── Canonical specifications
-│
-├── drafts/
-│   ├── ideas/
-│   ├── proposals/
-│   ├── discussions/
-│   └── archive/
-│
-├── assets/
-│
-├── references/
-│
-├── README.md
-├── DOCUMENT_INDEX.md
-├── CHANGELOG.md
-├── ROADMAP.md
+├── docs/                 # Канонические спецификации
+├── README.md             # Назначение и входная точка проекта
+├── DOCUMENT_INDEX.md     # Официальный индекс документов
+├── ROADMAP.md            # Дорожная карта развития
+├── CHANGELOG.md          # История изменений
+├── .gitlab-ci.yml        # Конфигурация GitLab CI
+├── .gitignore
 └── LICENSE
 ```
 
----
+В README перечисляются только фактически существующие элементы репозитория. Новые каталоги вводятся при появлении реальной потребности, а не ради заранее нарисованной структуры.
 
-## Documentation Lifecycle
+## Документация
 
-Every document follows a transparent lifecycle.
+- [Индекс документов](DOCUMENT_INDEX.md)
+- [Дорожная карта](ROADMAP.md)
+- [История изменений](CHANGELOG.md)
+- [Каталог канонических документов](docs/)
+
+## Жизненный цикл документа
 
 ```text
-IDEA
-   │
-   ▼
-PROPOSAL
-   │
-   ▼
-DISCUSSION
-   │
-   ▼
-CANONICAL
-   │
-   ▼
-RELEASE
-   │
-   ▼
-ZENODO
+РАБОЧИЙ МАТЕРИАЛ
+       ↓
+ПРЕДЛОЖЕНИЕ
+       ↓
+ОБСУЖДЕНИЕ И ПРОВЕРКА
+       ↓
+КАНОНИЧЕСКИЙ ДОКУМЕНТ
+       ↓
+ВЕРСИОНИРОВАННЫЙ ВЫПУСК
+       ↓
+ДОЛГОВРЕМЕННЫЙ АРХИВ
 ```
 
-No document is permanently removed from the project.
+История развития должна оставаться прослеживаемой. Устаревшие документы могут получать статус ARCHIVED или SUPERSEDED; их исторические редакции не должны выдаваться за действующие нормы.
 
-Historical evolution remains part of the public record.
+## Управление и нормативная основа
 
----
+SC-002 — Конституция System Canon — устанавливает высший нормативный уровень проекта. Остальные канонические документы подчиняются установленной иерархии.
 
-## Repository Organization
+SC-016 определяет интеграцию и синхронизацию репозиториев. SC-017 устанавливает правила ведения документации. SC-018 регулирует доказательный пересмотр архитектурных и инженерных решений.
 
-### `/docs`
+## Правила работы с репозиторием
 
-Official canonical specifications.
+- Основная ветка — `main`.
+- Актуальная документация создаётся и изменяется непосредственно в `main`.
+- Отдельные ветки и PR/MR не используются для документальной работы.
+- Временные ветки допустимы для обоснованной программной или экспериментальной изоляции в соответствии с SC-016.
+- Изменения документации проверяются по индексу, связанным документам, версиям, статусам и фактическому содержимому.
+- Успешный CI сам по себе не доказывает корректность спецификации.
 
-Only approved documents belong here.
+## Версионирование и публикация
 
----
+Канонические документы имеют собственные версии. Публичный выпуск должен представлять воспроизводимый снимок согласованного состава спецификации.
 
-### `/drafts`
+Публикация архивного выпуска и получение DOI через Zenodo являются целями дорожной карты. До фактического выполнения этих действий они не считаются завершёнными.
 
-Working area for project development.
+## Лицензия
 
-Contains:
+Репозиторий опубликован на условиях **Creative Commons Attribution 4.0 International (CC BY 4.0)**. Подробности приведены в файле [LICENSE](LICENSE).
 
-- ideas
-- proposals
-- discussions
-- archived materials
-
----
-
-### `/references`
-
-External publications, references, citations, standards, and related materials.
-
----
-
-### `/assets`
-
-Logos, diagrams, figures, and supporting media.
-
----
-
-## Principles
-
-System Canon follows several core principles:
-
-- Determinism
-- Clarity
-- Consistency
-- Reproducibility
-- Transparency
-- Technology Independence
-- Long-Term Stability
-
----
-
-## Versioning
-
-Each public release represents a stable snapshot of the project.
-
-Development continues independently between releases.
-
-Archived releases are published through Zenodo with permanent DOI references.
-
----
-
-## Status
-
-Current status:
-
-**Early Development**
-
-The core architecture and publication framework are under active development.
-
----
-
-## Documentation
-
-The complete documentation index is available in:
-
-```
-DOCUMENT_INDEX.md
-```
-
----
-
-## License
-
-See:CC BY 4.0.
-
-```
-LICENSE
-```
-
----
-
-## Citation
-
-Official archived releases are published through Zenodo.
-
-Citation information and DOI identifiers will be added after the first public release.
-
----
-
-## Contributing
-
-System Canon welcomes constructive discussions, technical reviews, and proposals that improve the clarity, consistency, and quality of the specification.
-
-All contributions should preserve the project's deterministic and canonical philosophy.
-
----
-
-## Organization
+## Организация
 
 **Dextr Group**
 
----
-
 © Dextr Group
-

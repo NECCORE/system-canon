@@ -1,155 +1,92 @@
-# DOCUMENT INDEX
+# ИНДЕКС ДОКУМЕНТОВ SYSTEM CANON
 
-> Canonical index of all System Canon documentation.
+**Назначение:** единый реестр канонических документов System Canon.
 
----
+Идентификатор документа постоянен и не используется повторно. Канонический статус присваивается только документам, официально включённым в этот индекс и опубликованным в `docs/`.
 
-## About
+## 1. Фундамент
 
-This document provides the official index of all System Canon documents.
+| Идентификатор | Название | Статус | Версия | Файл |
+|---|---|---|---|---|
+| SC-000 | System Canon — Обложка | CANONICAL | 1.0.0 | [SC-000](docs/SC-000_SYSTEM_CANON.md) |
+| SC-001 | Манифест System Canon | CANONICAL | 1.0.0 | [SC-001](docs/SC-001_MANIFEST.md) |
+| SC-002 | Конституция System Canon | CANONICAL | 1.1.0 | [SC-002](docs/SC-002_CONSTITUTION.md) |
+| SC-003 | Глоссарий System Canon | CANONICAL | 1.0.0 | [SC-003](docs/SC-003_GLOSSARY.md) |
+| SC-004 | Шаблон документа | CANONICAL | 1.0.0 | [SC-004](docs/SC-004_DOCUMENT%20TEMPLATE.md) |
+| SC-005 | Терминология | CANONICAL | 1.0.0 | [SC-005](docs/SC-005_TERMINOLOGY.md) |
 
-Each document has a unique identifier, title, status, and version.
+## 2. Теория ядра
 
-Only documents located in the `/docs` directory are considered canonical.
+Зарезервировано. Документы не опубликованы.
 
----
+## 3. Формальный язык
 
-# 000 — Foundation
+Зарезервировано. Документы не опубликованы.
 
-| ID | Title | Status |
-|----|-------|--------|
-| SC-000 | Cover | CANONICAL |
-| SC-001 | Manifest | CANONICAL |
-| SC-002 | Constitution | CANONICAL |
-| SC-003 | Glossary | CANONICAL |
-| SC-004 | Document Template | CANONICAL |
-| SC-005 | Terminology | CANONICAL |
+## 4. Спецификация
 
----
+Зарезервировано. Документы не опубликованы.
 
-# 100 — Core Theory
+## 5. Архитектура и инженерия
 
-Reserved.
+| Идентификатор | Название | Статус | Версия | Файл |
+|---|---|---|---|---|
+| SC-016 | Канон интеграции и синхронизации репозиториев | CANONICAL | 1.4.0 | [SC-016](docs/SC-016_REPOSITORY_INTEGRATION_CANON_RU.md) |
+| SC-017 | Канон ведения, согласованности и сохранности документации | CANONICAL | 1.4.0 | [SC-017](docs/SC-017_DOCUMENTATION_BRANCH_POLICY_RU.md) |
+| SC-018 | Канон пересмотра архитектурных и инженерных решений | CANONICAL | 1.0.0 | [SC-018](docs/SC-018_ARCHITECTURAL_ENGINEERING_DECISION_REVIEW_RU.md) |
 
----
+## 6. Справочные материалы
 
-# 200 — Formal Language
+Зарезервировано. Документы не опубликованы.
 
-Reserved.
+## 7. Примеры
 
----
+Зарезервировано. Эталонные примеры будут добавлены после определения формальной модели документа.
 
-# 300 — Specification
+## 8. Приложения
 
-Reserved.
+Зарезервировано. Документы не опубликованы.
 
----
+## 9. Архив
 
-# 400 — Architecture
+Раздел предназначен для регистрации исторических документов, получивших статус ARCHIVED или SUPERSEDED. На момент текущей редакции отдельные архивные документы в индексе не зарегистрированы.
 
-Reserved.
+## 10. Статусы документов
 
----
+| Статус | Значение |
+|---|---|
+| WORKING | Рабочий материал, не имеющий нормативной силы |
+| PROPOSAL | Предложение на рассмотрении |
+| DISCUSSION | Документ в процессе обсуждения |
+| CANONICAL | Действующий официальный нормативный документ |
+| ARCHIVED | Исторический документ, сохранённый для справки |
+| SUPERSEDED | Документ, заменённый более новой редакцией или нормой |
 
-# 500 — Engineering
+## 11. Правила идентификации и версионирования
 
-| ID | Title | Status | Version |
-|----|-------|--------|---------|
-| SC-016 | Канон интеграции и синхронизации репозиториев | CANONICAL | 1.4.0 |
-| SC-017 | Канон ведения, согласованности и сохранности документации | CANONICAL | 1.4.0 |
-| SC-018 | Канон пересмотра архитектурных и инженерных решений | CANONICAL | 1.0.0 |
+- Идентификаторы документов постоянны и никогда не переиспользуются.
+- Каждый канонический документ имеет собственную версию.
+- Изменение нормативного смысла требует соответствующего повышения версии.
+- Архивная редакция сохраняет исходный идентификатор и историческую версию.
+- Статус и версия в индексе должны совпадать с метаданными самого документа.
+- Переименование файла требует одновременного обновления индекса и всех затронутых ссылок.
 
----
+## 12. Правило канонического состава
 
-# 600 — Reference
+Каноническим считается документ, который одновременно:
+1. находится в каталоге `docs/`;
+2. зарегистрирован в настоящем индексе;
+3. имеет статус CANONICAL в собственных метаданных;
+4. не противоречит документам более высокого нормативного уровня.
 
-Reserved.
+Наличие файла в `docs/` без регистрации в индексе не присваивает ему канонический статус.
 
----
+## 13. ЧЕМ НЕ ЯВЛЯЕТСЯ
 
-# 700 — Examples
-
-Reserved.
-
----
-
-# 800 — Appendices
-
-Reserved.
-
----
-
-# 900 — Archive
-
-Reserved for historical and superseded documents.
-
----
-
-# Document Status
-
-| Status | Description |
-|---------|-------------|
-| WORKING | Internal work in progress |
-| PROPOSAL | Proposed document |
-| DISCUSSION | Under public discussion |
-| CANONICAL | Official approved specification |
-| ARCHIVED | Historical document |
-| SUPERSEDED | Replaced by a newer document |
-
----
-
-# Repository Structure
-
-```text
-/docs
-        Canonical specifications
-
-/drafts
-        Working materials
-
-/assets
-        Images and diagrams
-
-/references
-        External publications
-```
-
----
-
-# Numbering Policy
-
-Document identifiers are permanent.
-
-Example:
-
-```
-SC-001
-```
-
-Document identifiers are never reused.
-
-Archived documents keep their original identifier.
-
----
-
-# Versioning
-
-Each document maintains its own independent version history.
-
-Example:
-
-```
-Version 0.1.0
-Version 0.2.0
-Version 1.0.0
-```
-
----
-
-# Canonical Rule
-
-Only documents listed in this index are considered part of the official System Canon specification.
-
----
+Настоящий индекс:
+- не заменяет содержание самих нормативных документов;
+- не является дорожной картой или журналом изменений;
+- не присваивает канонический статус автоматически по факту создания файла;
+- не подтверждает корректность реализации или соблюдение требований только фактом регистрации документа.
 
 © Dextr Group

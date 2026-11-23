@@ -1,196 +1,156 @@
-# ROADMAP
+# ДОРОЖНАЯ КАРТА SYSTEM CANON
 
-> Strategic development roadmap for the System Canon project.
+**Назначение:** стратегический план развития спецификации System Canon и её сопровождающей инфраструктуры.
 
----
+## 1. Видение
 
-# Vision
+System Canon развивается как открытая, технологически независимая и расширяемая каноническая основа для описания научных, инженерных, вычислительных и детерминированных систем.
 
-System Canon aims to become a universal canonical framework for describing scientific, engineering, computational, and deterministic systems.
+Развитие должно увеличивать долгосрочный потенциал стандарта, не вводя искусственных архитектурных ограничений и не усложняя путь к проверяемому результату.
 
-The project evolves through stable, versioned, and publicly available canonical specifications.
+## 2. Принципы реализации
 
----
+- Сначала согласованность и корректность, затем расширение.
+- Один документ — одна основная нормативная идея.
+- Каждый канонический документ содержит раздел «ЧЕМ НЕ ЯВЛЯЕТСЯ».
+- Нормативные документы имеют идентификаторы, версии, статусы и историю изменений.
+- Изменения оцениваются по доказательствам и последствиям.
+- Не создавать новые документы, процессы и каталоги без реальной необходимости.
+- Документация ведётся непосредственно в `main` согласно SC-016 и SC-017.
+- Автоматические проверки дополняют, но не заменяют содержательную экспертизу.
 
-# Development Principles
+## 3. Фактическое состояние и этапы
 
-System Canon is developed according to the following principles:
+### Этап 0 — Основа репозитория
 
-- Stability before expansion
-- Canonical documentation
-- Deterministic evolution
-- Open development
-- Transparent publication
-- Long-term compatibility
+**Статус: ЗАВЕРШЁН**
 
----
+Результаты:
+- создан публичный репозиторий;
+- определена основная ветка `main`;
+- опубликованы README, индекс, дорожная карта, журнал изменений и лицензия;
+- определена базовая структура `docs/`.
 
-# Phase 0 — Repository Foundation
+### Этап 1 — Фундаментальные документы
 
-**Status:** In Progress
+**Статус: ОПУБЛИКОВАНЫ, ТРЕБУЮТ СКВОЗНОЙ СОГЛАСОВАННОСТИ**
 
-## Objectives
+Документы:
+- SC-000 — Обложка.
+- SC-001 — Манифест.
+- SC-002 — Конституция.
+- SC-003 — Глоссарий.
+- SC-004 — Шаблон документа.
+- SC-005 — Терминология.
 
-- Establish the official repository
-- Define the publication workflow
-- Create the documentation framework
-- Prepare the first public release
+Завершение этапа требует проверки взаимных ссылок, нормативной иерархии, обязательных разделов, языковой политики и согласованности версий.
 
-### Deliverables
+### Этап 2 — Инженерные каноны
 
-- README.md
-- DOCUMENT_INDEX.md
-- CHANGELOG.md
-- ROADMAP.md
-- LICENSE
+**Статус: БАЗОВЫЙ КОМПЛЕКТ ОПУБЛИКОВАН**
 
----
+Документы:
+- SC-016 — Канон интеграции и синхронизации репозиториев, версия 1.4.0.
+- SC-017 — Канон ведения, согласованности и сохранности документации, версия 1.4.0.
+- SC-018 — Канон пересмотра архитектурных и инженерных решений, версия 1.0.0.
 
-# Phase 1 — Foundation
+Следующая задача — проверить совместимость этих канонов с Конституцией, шаблоном, индексом и реальными рабочими процессами репозиториев.
 
-**Status:** Planned
+### Этап 3 — Ядро спецификации
 
-## Objectives
+**Статус: ЗАПЛАНИРОВАН**
 
-Publish the fundamental documents that define the identity and governance of System Canon.
+Результаты:
+- единая модель документа и его метаданных;
+- формальные правила идентификаторов и версионирования;
+- статусы и переходы жизненного цикла;
+- нормативные и информативные связи;
+- правила разрешения противоречий;
+- требования к совместимости и исторической прослеживаемости.
 
-### Planned Documents
+Новые документы создаются только при невозможности корректно выразить самостоятельную нормативную идею в существующем документе.
 
-- SC-000 — Cover
-- SC-001 — Manifest
-- SC-002 — Principles
-- SC-003 — Glossary
-- SC-004 — Document Template
-- SC-005 — Terminology
-- SC-010 — Publication & Release Lifecycle
+### Этап 4 — Формальная модель и валидация
 
----
+**Статус: ЗАПЛАНИРОВАН**
 
-# Phase 2 — Core Specification
+Результаты:
+- формальная модель структуры канонического документа;
+- проверяемые структурные и семантические ограничения;
+- автоматическая проверка индекса и наличия файлов;
+- проверка идентификаторов, версий, статусов и обязательных разделов;
+- проверка локальных ссылок и дублирования идентификаторов;
+- воспроизводимые отчёты проверки.
 
-**Status:** Planned
+Автоматизация должна быть минимально достаточной, переносимой и расширяемой. Выбор реализации не должен превращать System Canon в зависимый от конкретного языка или CI-поставщика стандарт.
 
-## Objectives
+### Этап 5 — Интеграция и эталонные примеры
 
-Define the structural foundation of the System Canon specification.
+**Статус: ЗАПЛАНИРОВАН**
 
-Topics include:
+Результаты:
+- правила применения System Canon в сторонних и внутренних репозиториях;
+- эталонный минимальный документационный корпус;
+- примеры корректных и некорректных документов;
+- процедура адаптации существующей документации;
+- проверка применимости на нескольких разных инженерных проектах.
 
-- Document architecture
-- Canonical semantics
-- Terminology
-- Naming conventions
-- Structural rules
-- Canonical metadata
-- Document relationships
+### Этап 6 — Публикация и стабильный выпуск
 
----
+**Статус: ЗАПЛАНИРОВАН**
 
-# Phase 3 — Formal Language
+Результаты:
+- согласованный состав нормативных документов;
+- проверенная процедура выпуска;
+- версия 1.0.0 при достижении критериев стабильности;
+- GitLab Release;
+- долговременный архив;
+- метаданные цитирования и DOI, если архивная публикация будет фактически выполнена.
 
-**Status:** Planned
+## 4. Ближайший приоритет
 
-## Objectives
+**Приоритет 1 — согласованность нормативного корпуса.**
 
-Develop the formal language of System Canon.
+Последовательность:
+1. Проверить SC-000–SC-005 на соответствие действующей Конституции.
+2. Устранить расхождения между SC-005 и фактической языковой политикой проекта.
+3. Проверить обязательный раздел «ЧЕМ НЕ ЯВЛЯЕТСЯ» и метаданные всех канонических документов.
+4. Проверить индекс и ссылки.
+5. Согласовать статусы и версии с фактическим содержимым.
+6. Зафиксировать подтверждённое состояние в `main`.
 
-Topics include:
+**Приоритет 2 — минимальная автоматическая валидация.**
 
-- Syntax
-- Grammar
-- Semantic rules
-- Validation rules
-- Canonical notation
+Сначала определить проверяемые требования, затем реализовать только проверки, которые можно однозначно подтвердить. Не вводить сложную инфраструктуру до появления обоснованной необходимости.
 
----
+## 5. Критерии готовности версии 1.0.0
 
-# Phase 4 — Engineering Standard
+Версия 1.0.0 может быть объявлена готовой только если:
+- нормативная иерархия непротиворечива;
+- ядро спецификации определено и документировано;
+- обязательные требования имеют однозначное толкование;
+- индекс полностью соответствует фактическому дереву;
+- документы воспроизводимо проходят автоматические проверки;
+- представлены эталонные примеры;
+- процедура версионирования и выпуска проверена;
+- все известные ограничения и исключения явно зафиксированы.
 
-**Status:** Planned
+Зелёный CI или наличие заданного количества документов не являются самостоятельным доказательством зрелости стандарта.
 
-## Objectives
+## 6. Долгосрочное развитие
 
-Define engineering practices for creating, maintaining, reviewing, and publishing canonical documentation.
+System Canon должен сохранять возможность расширения на новые классы систем, формальные модели, научные дисциплины, архитектуры и способы машинной обработки знаний.
 
-Topics include:
+Совместимость, простота и устойчивость обеспечиваются ясными правилами и проверяемыми границами, а не искусственным запретом на развитие.
 
-- Documentation standards
-- Repository standards
-- Versioning
-- Review workflow
-- Publication workflow
-- Release management
+## 7. ЧЕМ НЕ ЯВЛЯЕТСЯ
 
----
-
-# Phase 5 — Reference Library
-
-**Status:** Planned
-
-## Objectives
-
-Develop the official reference library supporting the specification.
-
-Includes:
-
-- Reference examples
-- Templates
-- Best practices
-- Design patterns
-
----
-
-# Phase 6 — First Stable Release
-
-**Status:** Planned
-
-## Objectives
-
-Publish the first stable release of System Canon.
-
-### Deliverables
-
-- Version 1.0.0
-- GitLab Release
-- Zenodo Archive
-- DOI
-- Citation metadata
-
----
-
-# Long-Term Goals
-
-The long-term objectives of System Canon are:
-
-- A mature canonical specification
-- A comprehensive documentation standard
-- A reusable publication framework
-- Long-term archival through Zenodo
-- Stable and reproducible public releases
-
----
-
-# Success Criteria
-
-System Canon will be considered mature when:
-
-- The core specification is stable.
-- The documentation framework is complete.
-- Canonical rules are fully defined.
-- Public releases are reproducible.
-
----
-
-# Current Milestone
-
-**Repository Foundation**
-
----
-
-# Next Milestone
-
-**Foundation Documents**
-
----
+Настоящая дорожная карта:
+- не является технической спецификацией реализации;
+- не утверждает, что запланированные результаты уже достигнуты;
+- не требует создавать отдельный документ для каждой задачи;
+- не предписывает заранее выбирать конкретный язык программирования или платформу;
+- не приравнивает прохождение CI к доказательству корректности;
+- не запрещает пересматривать этапы и приоритеты при появлении новых доказательств.
 
 © Dextr Group
