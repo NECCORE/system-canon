@@ -1,236 +1,249 @@
-# SC-002 — SYSTEM CANON CONSTITUTION
+# SC-002 — КОНСТИТУЦИЯ SYSTEM CANON
 
-**Document ID:** SC-002  
-**Title:** System Canon Constitution  
-**Status:** CANONICAL  
-**Version:** 1.1.0  
-**Language:** English  
-**Category:** Foundation  
-**Authority:** Supreme Governing Document
-
----
-
-# Preamble
-
-The System Canon Constitution establishes the supreme governing principles of the System Canon project.
-
-It defines the identity, mission, governance, authority, and long-term evolution of the System Canon.
-
-This Constitution exists to preserve the integrity, consistency, stability, and continuity of the specification throughout its entire lifecycle.
-
-Every canonical document within the System Canon derives its authority from this Constitution.
+**Идентификатор документа:** SC-002  
+**Название:** Конституция System Canon  
+**Статус:** CANONICAL  
+**Версия:** 1.1.1  
+**Язык:** Русский  
+**Категория:** Фундамент  
+**Полномочия:** Высший нормативный документ
 
 ---
 
-# Article I — Identity
+# Преамбула
 
-System Canon is an open, technology-independent specification for the formal description of scientific, engineering, computational, and deterministic systems.
+Конституция System Canon устанавливает высшие управляющие принципы проекта System Canon.
 
-System Canon is not:
+Она определяет идентичность, миссию, управление, нормативную силу и долгосрочное развитие System Canon.
 
-- a programming language;
-- a software framework;
-- an operating system;
-- a programming methodology;
-- a commercial product.
+Конституция предназначена для сохранения целостности, согласованности, устойчивости и преемственности спецификации на протяжении всего её жизненного цикла.
 
-System Canon is a canonical specification framework.
+Все канонические документы System Canon получают свою нормативную силу от настоящей Конституции.
 
 ---
 
-# Article II — Mission
+# Статья I — Идентичность
 
-The mission of the System Canon is to establish a universal and deterministic framework for documenting knowledge, systems, architectures, and specifications.
+System Canon — открытая, технологически независимая спецификация для формального описания научных, инженерных, вычислительных и детерминированных систем.
 
-The System Canon exists to improve clarity, reproducibility, interoperability, and long-term preservation of engineering and scientific knowledge.
+System Canon не является:
+- языком программирования;
+- программным фреймворком;
+- операционной системой;
+- методологией программирования;
+- коммерческим продуктом.
 
----
-
-# Article III — Vision
-
-System Canon is designed as a long-term specification capable of evolving into an internationally recognized engineering and scientific standard.
-
-Its architecture shall always prioritize long-term stability, consistency, and extensibility over short-term convenience.
-
----
-
-# Article IV — Fundamental Principles
-
-System Canon shall always uphold the following principles:
-
-- Determinism
-- Canonical Integrity
-- Transparency
-- Consistency
-- Reproducibility
-- Technology Independence
-- Long-Term Stability
-- Open Scientific Collaboration
-- Architectural Simplicity
-- Maximum Development Potential
-
-These principles constitute the immutable philosophical foundation of the project. Their concrete interpretations, technical expressions, implementations, and means of realization remain subject to evidence-based review under Article XV and SC-018.
+System Canon является канонической спецификационной основой.
 
 ---
 
-# Article V — Principle of Maximum Development Potential
+# Статья II — Миссия
 
-Every component of the System Canon shall be designed to maximize its long-term development potential.
+Миссия System Canon — установить универсальную и детерминированную основу для документирования знаний, систем, архитектур и спецификаций.
 
-Artificial architectural limitations shall not be introduced unless they are technically necessary.
-
-All design decisions should favor future extensibility without compromising canonical consistency.
-
-No specific architecture, technology, algorithm, data structure, formula, or implementation is permanently privileged by this Article. Such decisions remain reviewable under Article XV and SC-018.
+System Canon предназначен для повышения ясности, воспроизводимости, совместимости и долговременного сохранения инженерных и научных знаний.
 
 ---
 
-# Article VI — Canonical Authority
+# Статья III — Видение
 
-Only documents officially published as Canonical constitute the official System Canon specification.
+System Canon создаётся как долгосрочная спецификация, способная развиться в международно признанный инженерный и научный стандарт.
 
-Working documents, proposals, discussions, drafts, and derivative works are not considered official specifications.
-
-Canonical authority belongs exclusively to officially released canonical documents.
+Его архитектура должна всегда отдавать приоритет долгосрочной устойчивости, согласованности и расширяемости перед краткосрочным удобством.
 
 ---
 
-# Article VII — Governance
+# Статья IV — Фундаментальные принципы
 
-System Canon evolves through controlled, transparent, and documented revisions.
+System Canon неизменно придерживается следующих принципов:
 
-Every canonical modification shall:
+- детерминированность;
+- каноническая целостность;
+- прозрачность;
+- согласованность;
+- воспроизводимость;
+- технологическая независимость;
+- долгосрочная устойчивость;
+- открытое научное сотрудничество;
+- архитектурная простота;
+- максимальный потенциал развития.
 
-- preserve historical continuity;
-- maintain reproducibility;
-- document its rationale;
-- respect constitutional principles.
-
-Technical, architectural, mathematical, methodological, and implementation decisions shall remain open to review. Their prior approval, publication, deployment, cost, or duration of use shall not make them immune from reconsideration. Evidence-based review and replacement are governed by SC-018.
-
-No modification may contradict this Constitution.
-
----
-
-# Article VIII — Publication
-
-Canonical releases shall be publicly archived.
-
-Official publication channels include:
-
-- GitLab Repository
-- Zenodo Archive
-- DOI-based archival releases
-
-Every release represents a permanent historical snapshot.
-
-Published releases are never rewritten.
+Эти принципы составляют неизменную философскую основу проекта. Их конкретные толкования, технические выражения, реализации и способы достижения подлежат пересмотру на основании доказательств в соответствии со Статьёй XV и SC-018.
 
 ---
 
-# Article IX — Versioning
+# Статья V — Принцип максимального потенциала развития
 
-System Canon follows deterministic versioning.
+Каждый компонент System Canon должен проектироваться так, чтобы максимально раскрывать свой долгосрочный потенциал развития.
 
-Each canonical release shall receive a permanent version identifier.
+Искусственные архитектурные ограничения не должны вводиться, если они не являются технически необходимыми.
 
-Previous releases remain permanently available for reference.
+Все проектные решения должны по возможности обеспечивать будущую расширяемость без ущерба для канонической согласованности.
 
----
-
-# Article X — Canonical Hierarchy
-
-The authority of documents is determined by the following hierarchy:
-
-1. Constitution
-2. Manifest
-3. Principles
-4. Canonical Specifications
-5. Reference Documents
-6. Examples
-
-Lower-level documents shall never contradict higher-level documents.
+Настоящая статья не предоставляет постоянных преимуществ какой-либо конкретной архитектуре, технологии, алгоритму, структуре данных, формуле или реализации. Такие решения остаются пересматриваемыми в соответствии со Статьёй XV и SC-018.
 
 ---
 
-# Article XI — Constitutional Amendments
+# Статья VI — Каноническая нормативная сила
 
-The Constitution may only be modified through a dedicated constitutional release.
+Только документы, официально опубликованные со статусом CANONICAL, составляют официальную спецификацию System Canon.
 
-Every amendment shall:
+Рабочие документы, предложения, обсуждения, черновики и производные материалы не считаются официальными спецификациями.
 
-- preserve constitutional continuity;
-- include documented justification;
-- maintain compatibility whenever possible;
-- receive a new canonical version.
-
-Constitutional amendments shall be exceptional events.
-
-The exceptional nature of constitutional amendments shall not be interpreted as a restriction on routine evidence-based review of subordinate technical, architectural, mathematical, methodological, or implementation decisions.
+Каноническая нормативная сила принадлежит исключительно официально опубликованным каноническим документам.
 
 ---
 
-# Article XII — Independence
+# Статья VII — Управление
 
-System Canon shall remain independent of:
+System Canon развивается посредством контролируемых, прозрачных и документированных редакций.
 
-- programming languages;
-- software vendors;
-- operating systems;
-- commercial products;
-- political organizations;
-- individual implementations.
+Каждое каноническое изменение должно:
+- сохранять историческую преемственность;
+- поддерживать воспроизводимость;
+- содержать обоснование;
+- соответствовать конституционным принципам.
 
-No implementation defines the System Canon.
+Технические, архитектурные, математические, методологические и реализационные решения остаются открытыми для пересмотра. Их прежнее утверждение, публикация, внедрение, стоимость или длительность использования не делают их неприкосновенными. Доказательный пересмотр и замена регулируются SC-018.
 
-Implementations follow the specification.
-
----
-
-# Article XIII — Permanence
-
-The System Canon is intended as a long-term public specification.
-
-Its architecture shall favor permanence over temporary trends.
-
-Canonical documents remain part of the historical record.
-
-Superseded documents are archived rather than removed.
-
-Historical preservation does not grant superseded documents or decisions continuing normative authority. The currently effective version governs, subject to the canonical hierarchy and revision procedures.
+Ни одно изменение не может противоречить настоящей Конституции.
 
 ---
 
-# Article XIV — Final Provisions
+# Статья VIII — Публикация
 
-This Constitution is the supreme governing document of the System Canon.
+Канонические выпуски должны сохраняться в публичном архиве.
 
-All canonical documents derive their authority from this Constitution.
+Официальные каналы публикации могут включать:
+- репозиторий GitLab;
+- архив Zenodo;
+- архивные выпуски с DOI.
 
-In the event of any conflict between documents, this Constitution prevails.
+Каждый выпуск представляет собой постоянный исторический снимок.
 
----
-
-# Article XV — Principle of Evidence-Based Revisability
-
-No technical, architectural, mathematical, methodological, organizational, or implementation decision is immutable solely because it was previously adopted, approved, published, implemented, or used.
-
-Every such decision may be reviewed when relevant evidence, new requirements, changed conditions, identified limitations, or a credible alternative justify reconsideration.
-
-When an alternative is demonstrated to serve the system's objectives better under relevant and comparable conditions, it shall be eligible for replacement through the applicable documented revision process.
-
-Review shall distinguish evidence from assumptions, account for material transition consequences, and preserve historical traceability. Neither preservation of the status quo nor change for its own sake is a sufficient objective.
-
-The detailed mandatory procedure is established by SC-018 — Canon of Review of Architectural and Engineering Decisions.
-
-This Article does not make the constitutional principles in Article IV optional. It requires that their concrete technical realization remain revisable and that no implementation choice be elevated into an untouchable principle.
+Опубликованные выпуски не переписываются.
 
 ---
 
-**Authority:** Dextr Group
+# Статья IX — Версионирование
 
-**Document Status:** CANONICAL
+System Canon использует детерминированное версионирование.
 
-**Version:** 1.1.0
+Каждому каноническому выпуску присваивается постоянный идентификатор версии.
+
+Предыдущие выпуски остаются доступными для исторического обращения.
+
+---
+
+# Статья X — Каноническая иерархия
+
+Нормативная сила документов определяется следующей иерархией:
+
+1. Конституция;
+2. Манифест;
+3. Принципы;
+4. Канонические спецификации;
+5. Справочные документы;
+6. Примеры.
+
+Документы нижнего уровня не должны противоречить документам более высокого уровня.
+
+---
+
+# Статья XI — Поправки к Конституции
+
+Конституция может изменяться только посредством отдельного конституционного выпуска.
+
+Каждая поправка должна:
+- сохранять конституционную преемственность;
+- содержать документированное обоснование;
+- по возможности сохранять совместимость;
+- получать новую каноническую версию.
+
+Поправки к Конституции должны быть исключительными событиями.
+
+Исключительный характер конституционных поправок не должен трактоваться как ограничение обычного доказательного пересмотра подчинённых технических, архитектурных, математических, методологических или реализационных решений.
+
+---
+
+# Статья XII — Независимость
+
+System Canon должен сохранять независимость от:
+- языков программирования;
+- поставщиков программного обеспечения;
+- операционных систем;
+- коммерческих продуктов;
+- политических организаций;
+- отдельных реализаций.
+
+Ни одна реализация не определяет System Canon.
+
+Реализации следуют спецификации.
+
+---
+
+# Статья XIII — Долговечность
+
+System Canon предназначен для существования в качестве долгосрочной публичной спецификации.
+
+Его архитектура должна отдавать приоритет долговечности перед временными тенденциями.
+
+Канонические документы остаются частью исторической записи.
+
+Устаревшие документы архивируются, а не удаляются.
+
+Сохранение исторических материалов не предоставляет заменённым документам или решениям продолжающуюся нормативную силу. Применяется текущая действующая версия с учётом канонической иерархии и процедур пересмотра.
+
+---
+
+# Статья XIV — Заключительные положения
+
+Настоящая Конституция является высшим нормативным документом System Canon.
+
+Все канонические документы получают свою нормативную силу от Конституции.
+
+В случае противоречия между документами преимущественную силу имеет настоящая Конституция.
+
+---
+
+# Статья XV — Принцип доказательной пересматриваемости
+
+Ни одно техническое, архитектурное, математическое, методологическое, организационное или реализационное решение не является неизменным только потому, что оно было ранее принято, утверждено, опубликовано, внедрено или использовалось.
+
+Любое такое решение может быть пересмотрено, если соответствующие доказательства, новые требования, изменившиеся условия, выявленные ограничения или заслуживающая рассмотрения альтернатива обосновывают пересмотр.
+
+Если доказано, что альтернатива лучше служит целям системы в релевантных и сопоставимых условиях, она может заменить действующее решение в рамках применимой документированной процедуры пересмотра.
+
+При пересмотре необходимо отделять доказательства от предположений, учитывать существенные последствия перехода и сохранять историческую прослеживаемость. Ни сохранение существующего положения, ни изменение ради самого изменения не являются достаточной целью.
+
+Подробная обязательная процедура установлена в SC-018 — Каноне пересмотра архитектурных и инженерных решений.
+
+Настоящая статья не делает конституционные принципы Статьи IV необязательными. Она требует, чтобы их конкретная техническая реализация оставалась пересматриваемой и чтобы ни один выбор реализации не превращался в неприкосновенный принцип.
+
+---
+
+## ЧЕМ НЕ ЯВЛЯЕТСЯ
+
+Настоящая Конституция:
+- не является технической инструкцией по реализации отдельных систем;
+- не предписывает конкретный язык программирования, стек технологий или архитектуру реализации;
+- не делает все технические решения неизменными только из-за высшего статуса Конституции;
+- не отменяет необходимость доказательств, оценки рисков и сохранения исторической прослеживаемости;
+- не предоставляет документам нижнего уровня право изменять конституционные положения;
+- не требует менять работающие решения без обоснованных причин.
+
+---
+
+**Организация:** Dextr Group  
+**Статус документа:** CANONICAL  
+**Версия:** 1.1.1
 
 © Dextr Group
+
+## История изменений
+
+| Версия | Дата | Изменение |
+|---|---|---|
+| 1.0.0 | — | Первоначальная редакция |
+| 1.1.0 | 2026-11-20 | Введён принцип доказательной пересматриваемости технических, архитектурных, математических, методологических и реализационных решений |
+| 1.1.1 | 2026-11-23 | Перевод на русский язык без изменения нормативного смысла; добавлен раздел «ЧЕМ НЕ ЯВЛЯЕТСЯ» |
