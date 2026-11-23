@@ -1,336 +1,169 @@
-# SC-004 — DOCUMENT TEMPLATE
+# SC-004 — ШАБЛОН ДОКУМЕНТА
 
-**Document ID:** SC-004  
-**Title:** Document Template  
-**Status:** CANONICAL  
-**Version:** 1.0.0  
-**Language:** English  
-**Category:** Foundation
-
----
-
-# Purpose
-
-This document defines the official template for all canonical documents within the System Canon specification.
-
-Its purpose is to ensure consistency, readability, interoperability, and long-term maintainability across the entire documentation ecosystem.
-
-Unless explicitly exempted by the Constitution, every canonical document shall follow this template.
+**Идентификатор документа:** SC-004  
+**Название:** Шаблон документа  
+**Статус:** CANONICAL  
+**Версия:** 1.1.0  
+**Язык:** Русский  
+**Категория:** Фундамент
 
 ---
 
-# Design Principles
+## 1. Назначение
 
-The System Canon document template is based on the following principles:
+Настоящий документ определяет официальный шаблон канонических документов System Canon. Его цель — обеспечить согласованность, читаемость, совместимость и долговременную сопровождаемость документации.
 
-- Consistency
-- Clarity
-- Determinism
-- Simplicity
-- Technology Independence
-- Long-Term Stability
-- Single Responsibility
+Если Конституцией прямо не установлено исключение, каждый канонический документ должен следовать настоящему шаблону с учётом особенностей своего типа.
 
-Every document shall present information in a predictable and reproducible manner.
+## 2. Принципы проектирования
 
----
+Шаблон основан на принципах согласованности, ясности, детерминированности, простоты, технологической независимости, долгосрочной устойчивости и единственной основной ответственности документа.
 
-# Standard Document Structure
+## 3. Стандартная структура документа
 
-Every canonical document shall follow the structure below.
+Каждый канонический документ должен содержать:
 
 ```text
-Document Metadata
-
-Purpose
-
-Scope
-
-Normative Content
-
-Rules / Definitions / Specifications
-
-References
-
-Revision History
-
-Authority
+Метаданные документа
+Назначение
+Область действия
+Нормативное содержание
+Правила / Определения / Спецификации
+ЧЕМ НЕ ЯВЛЯЕТСЯ
+Нормативные и справочные ссылки
+История изменений
+Нормативная сила / Ответственность
 ```
 
-Additional sections may be introduced when required by the nature of the document.
+Дополнительные разделы допускаются, если они необходимы для предмета документа. Порядок разделов может адаптироваться, если это повышает ясность и не нарушает обязательные требования.
 
----
+## 4. Метаданные документа
 
-# 1. Document Metadata
-
-Every canonical document shall begin with standardized metadata.
-
-Required fields:
+Обязательные поля:
 
 ```text
-Document ID
-Title
-Status
-Version
-Language
-Category
-Authority
+Идентификатор документа
+Название
+Статус
+Версия
+Язык
+Категория
+Нормативная основа / Полномочия
 ```
 
-Example:
+Пример:
 
 ```text
-Document ID: SC-101
-Title: Example Specification
-Status: CANONICAL
-Version: 1.0.0
-Language: English
-Category: Core Specification
-Authority: Dextr Group
+Идентификатор документа: SC-101
+Название: Пример спецификации
+Статус: CANONICAL
+Версия: 1.0.0
+Язык: Русский
+Категория: Основная спецификация
+Нормативная основа: SC-002
 ```
 
----
+## 5. Назначение
 
-# 2. Purpose
+Документ ясно описывает, зачем он существует, какую проблему решает и какую роль выполняет в System Canon. Раздел должен быть кратким и предметным.
 
-Every document shall clearly describe:
+## 6. Область действия
 
-- why it exists;
-- what problem it solves;
-- what role it plays within the System Canon.
+Определяются включённые и исключённые вопросы, а также границы применимости документа.
 
-The Purpose section should be concise.
+## 7. Нормативное содержание
 
----
+Основное содержание может включать принципы, определения, требования, спецификации, процедуры, модели, ограничения и рекомендации.
 
-# 3. Scope
+## 8. ЧЕМ НЕ ЯВЛЯЕТСЯ
 
-Every document shall define its scope.
+Каждый канонический документ обязан содержать отдельный раздел «ЧЕМ НЕ ЯВЛЯЕТСЯ». Он устанавливает границы толкования: какие функции, полномочия, гарантии или области применения документ не определяет и не предоставляет.
 
-The scope shall describe:
+Формулировки должны исключать вероятные ошибочные толкования, не повторять всё содержание документа и не противоречить его нормативным положениям.
 
-- what is included;
-- what is excluded;
-- applicability boundaries.
+## 9. Ссылки
 
----
+Ссылки могут вести на документы System Canon более высокого уровня, связанные канонические спецификации, внешние стандарты и научные публикации. Нормативные ссылки явно отделяются от справочных.
 
-# 4. Normative Content
+## 10. История изменений
 
-This section contains the primary normative content of the document.
+Каждый документ сохраняет прозрачную историю изменений.
 
-Depending on the document type, it may include:
+| Версия | Дата | Описание |
+|---|---|---|
+| 1.0.0 | ГГГГ-ММ-ДД | Первоначальная каноническая редакция |
 
-- principles;
-- definitions;
-- requirements;
-- specifications;
-- procedures;
-- models;
-- constraints;
-- recommendations.
+Исторические редакции должны оставаться доступными.
 
-This section represents the core of the document.
+## 11. Нормативная сила и ответственность
 
----
+Каждый канонический документ указывает нормативную основу, выпускающую организацию или уполномоченный субъект и канонический статус.
 
-# 5. References
-
-References may include:
-
-- higher-level System Canon documents;
-- related canonical specifications;
-- external standards;
-- scientific publications.
-
-Normative references should be clearly distinguished from informative references.
-
----
-
-# 6. Revision History
-
-Every document shall maintain a transparent revision history.
-
-Example:
-
-| Version | Date | Description |
-|----------|------|-------------|
-| 1.0.0 | YYYY-MM-DD | Initial canonical release |
-
-Historical revisions shall remain publicly accessible.
-
----
-
-# 7. Authority
-
-Every canonical document shall identify:
-
-- governing document;
-- issuing authority;
-- canonical status.
-
-Example:
+Пример:
 
 ```text
-Authority: SC-002 — System Canon Constitution
-Issued by: Dextr Group
-Status: CANONICAL
+Нормативная основа: SC-002 — Конституция System Canon
+Издатель: Dextr Group
+Статус: CANONICAL
 ```
 
----
+## 12. Правила форматирования
 
-# Formatting Rules
+- **Заголовки:** использовать Markdown с последовательной иерархией.
+- **Списки:** нумерованные списки применять при значимости последовательности, маркированные — в остальных случаях.
+- **Таблицы:** использовать для метаданных, классификаций, сравнений и истории версий.
+- **Блоки кода:** использовать для примеров, синтаксиса, идентификаторов и шаблонов.
+- **Терминология:** соблюдать SC-003; не переопределять термины произвольно.
+- **Наименования:** идентификаторы постоянны; рекомендуемый формат заголовка — «SC-XXX — Название документа».
 
-Canonical documents shall follow these formatting rules.
+## 13. Жизненный цикл документа
 
-## Headings
-
-Use Markdown headings.
-
-Example:
+Типовой жизненный цикл:
 
 ```text
-#
-##
-###
+WORKING → PROPOSAL → DISCUSSION → CANONICAL → ARCHIVED / SUPERSEDED
 ```
 
-Heading hierarchy shall remain consistent.
+Изменения статуса отражаются в документе и индексе, если он предусмотрен.
 
----
+## 14. Соответствие шаблону
 
-## Lists
+Документ соответствует шаблону, если обязательные метаданные присутствуют, назначение и область действия определены, нормативное содержание структурировано, раздел «ЧЕМ НЕ ЯВЛЯЕТСЯ» присутствует, терминология согласована с SC-003, нормативная основа указана, а версии и история изменений ведутся последовательно.
 
-Lists shall be concise.
+Соответствие шаблону само по себе не доказывает истинность содержания или корректность реализации.
 
-Ordered lists shall be used only when sequence is significant.
+## 15. Исключения
 
-Unordered lists shall be used otherwise.
+Отклонения допускаются, если они прямо требуются Конституцией, обоснованы назначением и типом документа и зафиксированы в самом документе. Исключения должны быть минимальными и не устранять обязательные требования без нормативного основания.
 
----
+## 16. Связь с другими документами
 
-## Tables
+- Регулируется: SC-002 — Конституция System Canon.
+- Зависит от: SC-003 — Глоссарий System Canon.
+- Поддерживает: все канонические документы System Canon.
 
-Tables should be used for:
+## 17. ЧЕМ НЕ ЯВЛЯЕТСЯ
 
-- metadata;
-- classifications;
-- comparisons;
-- version history.
+Настоящий шаблон:
+- не является содержательной спецификацией для всех предметных областей;
+- не предписывает одинаковый объём или стиль каждому документу;
+- не требует создавать необязательные разделы, если они неприменимы;
+- не заменяет Конституцию и специализированные каноны;
+- не делает автоматическую проверку обязательным условием публикации.
 
----
+## Нормативная сила
 
-## Code Blocks
+Настоящий документ получает нормативную силу от Конституции System Canon (SC-002). Каждый канонический документ должен соответствовать шаблону, если прямо не освобождён от этого Конституцией.
 
-Code blocks shall be used for:
-
-- examples;
-- syntax;
-- identifiers;
-- templates.
-
----
-
-## Terminology
-
-All terminology shall follow:
-
-**SC-003 — System Canon Glossary**
-
-No document may redefine glossary terms.
-
----
-
-## Naming
-
-Document names shall follow:
-
-```text
-SC-XXX — Title
-```
-
-Example:
-
-```text
-SC-003 — Glossary
-```
-
-Document identifiers are permanent.
-
----
-
-# Document Lifecycle
-
-Every canonical document follows the lifecycle below.
-
-```text
-WORKING
-      ↓
-PROPOSAL
-      ↓
-DISCUSSION
-      ↓
-CANONICAL
-      ↓
-ARCHIVED
-```
-
-Status changes shall be documented.
-
----
-
-# Compliance
-
-A document is considered System Canon compliant when:
-
-- the required metadata is present;
-- the document follows this template;
-- terminology complies with SC-003;
-- authority is clearly identified;
-- versioning follows the System Canon rules.
-
----
-
-# Exceptions
-
-Exceptions to this template are permitted only when:
-
-- explicitly required by the Constitution;
-- justified by the document's purpose;
-- documented within the document itself.
-
-Exceptions should remain rare.
-
----
-
-# Relationship to Other Documents
-
-This document is governed by:
-
-- SC-002 — System Canon Constitution
-
-This document depends upon:
-
-- SC-003 — System Canon Glossary
-
-This document supports:
-
-- All canonical documents within the System Canon.
-
----
-
-# Authority
-
-This document derives its authority from the System Canon Constitution (SC-002).
-
-Every canonical document shall conform to this template unless explicitly exempted.
-
----
-
-**Authority:** Dextr Group
-
-**Document Status:** CANONICAL
-
-**Version:** 1.0.0
+**Организация:** Dextr Group  
+**Статус документа:** CANONICAL  
+**Версия:** 1.1.0
 
 © Dextr Group
+
+## История изменений
+
+| Версия | Дата | Изменение |
+|---|---|---|
+| 1.0.0 | — | Первоначальная редакция |
+| 1.1.0 | 2026-11-23 | Переведён на русский язык; раздел «ЧЕМ НЕ ЯВЛЯЕТСЯ» включён в обязательную структуру; уточнены требования к соответствию |

@@ -1,279 +1,133 @@
-# SC-005 — TERMINOLOGY
+# SC-005 — ТЕРМИНОЛОГИЯ SYSTEM CANON
 
-**Document ID:** SC-005  
-**Title:** Terminology  
-**Status:** CANONICAL  
-**Version:** 1.0.0  
-**Language:** English  
-**Category:** Foundation
-
----
-
-# Purpose
-
-This document establishes the official terminology rules of the System Canon.
-
-While the Glossary (SC-003) defines the meaning of terms, this document defines how those terms shall be written, used, and maintained throughout the System Canon specification.
-
-The objective is to ensure linguistic consistency across all canonical documents.
+**Идентификатор документа:** SC-005  
+**Название:** Терминология System Canon  
+**Статус:** CANONICAL  
+**Версия:** 1.1.0  
+**Язык:** Русский  
+**Категория:** Фундамент
 
 ---
 
-# Scope
+## 1. Назначение
 
-This specification applies to:
+Настоящий документ устанавливает правила официальной терминологии System Canon. SC-003 определяет значения терминов, а SC-005 регулирует их написание, использование и сопровождение во всей спецификации.
 
-- all canonical documents;
-- all future specifications;
-- reference documents;
-- examples;
-- repository documentation;
-- release documentation.
+## 2. Область действия
 
-Unless explicitly stated otherwise, every published System Canon document shall comply with this terminology specification.
+Правила применяются ко всем каноническим документам, будущим спецификациям, справочным материалам, примерам, документации репозитория и выпускам System Canon.
 
----
+## 3. Принципы терминологии
 
-# Terminology Principles
+Терминология должна быть согласованной, детерминированной, технологически независимой, однозначной, устойчивой и понятной в международном контексте. Точность имеет приоритет перед краткостью.
 
-The terminology of the System Canon shall be:
+## 4. Нормативный язык
 
-- consistent;
-- deterministic;
-- technology-independent;
-- unambiguous;
-- stable;
-- internationally understandable.
+**Русский язык является основным и нормативным языком System Canon.**
 
-Terminology should prioritize precision over brevity.
+1. Все новые канонические документы создаются на русском языке.
+2. Действующие канонические документы поддерживаются на русском языке.
+3. Переводы на другие языки могут публиковаться для международного распространения, обсуждения и независимого использования.
+4. Если переводу отдельно не присвоен канонический статус в установленном порядке, он является справочным и не имеет приоритета перед русским нормативным текстом.
+5. При расхождении русского нормативного текста и справочного перевода применяется русский нормативный текст.
+6. Имена собственные, названия проектов, общепринятые технические обозначения, код, команды, ключевые слова форматов и протоколов могут сохраняться на языке оригинала, если перевод ухудшает точность или совместимость.
+7. Язык программного кода и машинно-читаемых идентификаторов не регулируется требованием о русском языке основного текста.
 
----
+Настоящее правило регулирует язык документации и не ограничивает международное применение System Canon.
 
-# Official Language
+## 5. Соглашение об именовании
 
-The official language of the System Canon is:
-
-**English**
-
-All canonical documents shall be published in English.
-
-Translations may be provided for convenience but shall not possess canonical authority.
-
----
-
-# Naming Convention
-
-Official document titles shall follow the format:
+Официальные заголовки документов используют формат:
 
 ```text
-SC-XXX — Document Title
+SC-XXX — Название документа
 ```
 
-Example:
+Идентификаторы документов постоянны. Названия могут изменяться посредством канонической редакции с сохранением идентификатора.
 
-```text
-SC-003 — Glossary
-SC-004 — Document Template
-SC-005 — Terminology
-```
+## 6. Правила написания
 
-Document identifiers are permanent.
+Официальные наименования пишутся с прописной буквы в соответствии с правилами русского языка. Официальное название **System Canon** сохраняет исходное написание. Общие технические термины пишутся со строчной буквы, если не являются частью официального названия.
 
-Titles may evolve through canonical revisions.
+## 7. Единственное число
 
----
+По возможности термин используется в единственном числе: документ, определение, принцип, спецификация, версия. Множественное число используется для обозначения совокупностей.
 
-# Capitalization Rules
+## 8. Сокращения и акронимы
 
-The following entities shall always be capitalized:
+Сокращения вводятся только после определения полного термина. Избыточных сокращений следует избегать. Официальные идентификаторы и акронимы должны оставаться стабильными между выпусками.
 
-- System Canon
-- Constitution
-- Manifest
-- Glossary
-- Specification
-- Canonical Document
-- Canonical Release
-- Repository
-- Foundation
-- Core Specification
-
-General technical words remain lowercase unless they are part of an official title.
-
----
-
-# Singular Form
-
-Terminology should use the singular form whenever possible.
-
-Preferred:
-
-- Document
-- Definition
-- Principle
-- Specification
-- Version
-
-Plural forms should only be used when referring to collections.
-
----
-
-# Abbreviations
-
-Abbreviations shall be introduced only after the full term has been defined.
-
-Example:
-
-```text
-System Canon (SC)
-```
-
-Excessive abbreviations should be avoided.
-
----
-
-# Acronyms
-
-Official acronyms shall remain stable across releases.
-
-Examples:
-
-| Acronym | Meaning |
-|----------|---------|
+| Обозначение | Значение |
+|---|---|
 | SC | System Canon |
 | DOI | Digital Object Identifier |
+| CI | Непрерывная интеграция |
 
-No unofficial acronyms shall be introduced into canonical documents.
+## 9. Синонимы
 
----
+Для каждого понятия выбирается один предпочтительный официальный термин. Стилистическое разнообразие не должно создавать терминологическую неоднозначность.
 
-# Synonyms
+## 10. Зарезервированные термины
 
-Canonical terminology shall avoid synonyms whenever possible.
+Термины «канон», «канонический», «Конституция», «Манифест», «спецификация», «стандарт», «выпуск», «версия», «редакция», «предложение», «черновик», «репозиторий», «нормативная сила» и «метаданные» используются в значениях, установленных SC-003.
 
-Each concept should have one preferred official term.
+## 11. Новые термины
 
-Example:
+Новые технические термины не вводятся без определения. Если требуется новое понятие, его определение добавляется в SC-003, в документе приводится ссылка на него, после чего термин используется последовательно. Локальное предметное определение допускается, если явно указана область действия и отсутствует конфликт с глоссарием.
 
-Preferred:
+## 12. Нормативные формулировки
 
-```text
-Canonical Document
-```
+В русскоязычных канонических документах используются следующие уровни обязательности:
 
-Avoid:
+| Формулировка | Значение |
+|---|---|
+| ОБЯЗАН / ДОЛЖЕН | Обязательное требование |
+| НЕ ДОЛЖЕН / ЗАПРЕЩЕНО | Запрет |
+| СЛЕДУЕТ | Настоятельная рекомендация |
+| НЕ СЛЕДУЕТ | Нежелательная практика |
+| МОЖЕТ / ДОПУСКАЕТСЯ | Разрешённая возможность |
+| РЕКОМЕНДУЕТСЯ | Предпочтительная практика |
+| НЕОБЯЗАТЕЛЬНО | Не является обязательным требованием |
 
-```text
-Official Document
-Formal Document
-Approved Document
-```
+Эти формулировки толкуются последовательно. Если документ использует иной уровень обязательности, он обязан определить его явно. Англоязычные ключевые слова SHALL, SHALL NOT, SHOULD, SHOULD NOT и MAY могут приводиться в справочных переводах или цитатах внешних стандартов, но не заменяют русские нормативные формулировки основного текста.
 
-Consistency has priority over stylistic variation.
+## 13. Терминологическая согласованность
 
----
+Термин сохраняет одно и то же значение в пределах установленной области применения. Одно понятие не должно получать несколько конкурирующих официальных названий. Разные понятия не должны обозначаться одним термином без разграничения контекста.
 
-# Reserved Terms
+## 14. Развитие терминологии
 
-The following terms have official meanings within the System Canon:
+Новые термины вводятся посредством канонической редакции. Изменения по возможности сохраняют обратную совместимость. Устаревшие термины сохраняются в истории и могут быть отмечены как выведенные из употребления.
 
-- Canon
-- Canonical
-- Constitution
-- Manifest
-- Specification
-- Standard
-- Release
-- Version
-- Revision
-- Proposal
-- Draft
-- Repository
-- Authority
-- Metadata
+## 15. Связь с другими документами
 
-These terms shall always be used according to the definitions provided in SC-003.
+- Регулируется: SC-002 — Конституция System Canon.
+- Зависит от: SC-003 — Глоссарий System Canon.
+- Поддерживает: все канонические документы System Canon.
 
----
+## 16. ЧЕМ НЕ ЯВЛЯЕТСЯ
 
-# Undefined Terms
+Настоящий документ:
+- не запрещает английский и другие языки в коде, именах собственных, идентификаторах, командах, протоколах и общепринятых обозначениях;
+- не запрещает публиковать переводы;
+- не требует переводить исходные названия внешних стандартов и научных публикаций;
+- не ограничивает международное применение System Canon;
+- не заменяет определения SC-003;
+- не приравнивает справочный перевод к нормативному русскому тексту.
 
-New technical terms shall not be introduced without definition.
+## Нормативная сила
 
-If a new concept is required:
+Настоящий документ получает нормативную силу от Конституции System Canon (SC-002). Все канонические документы должны соблюдать установленные здесь языковые и терминологические правила.
 
-1. Add its definition to SC-003 — Glossary.
-2. Reference the glossary entry.
-3. Use the term consistently thereafter.
-
----
-
-# Normative Language
-
-The following keywords indicate requirement levels.
-
-| Keyword | Meaning |
-|----------|---------|
-| SHALL | Mandatory requirement |
-| SHALL NOT | Prohibited |
-| SHOULD | Strong recommendation |
-| SHOULD NOT | Normally discouraged |
-| MAY | Optional |
-| RECOMMENDED | Preferred practice |
-| OPTIONAL | Explicitly optional |
-
-These keywords shall be interpreted consistently throughout the specification.
-
----
-
-# Terminology Consistency
-
-A term shall retain the same meaning throughout the entire System Canon.
-
-The same concept shall not receive multiple names.
-
-Different concepts shall not share the same term.
-
----
-
-# Future Terminology
-
-New terminology may be introduced only through a canonical release.
-
-Changes should preserve backward compatibility whenever possible.
-
-Deprecated terms should remain documented for historical reference.
-
----
-
-# Relationship to Other Documents
-
-## Governed By
-
-- SC-002 — System Canon Constitution
-
-## Depends On
-
-- SC-003 — System Canon Glossary
-
-## Supports
-
-- All canonical System Canon documents
-
----
-
-# Authority
-
-This document derives its authority from the System Canon Constitution (SC-002).
-
-All canonical documents shall comply with the terminology rules defined herein.
-
----
-
-**Authority:** Dextr Group
-
-**Document Status:** CANONICAL
-
-**Version:** 1.0.0
+**Организация:** Dextr Group  
+**Статус документа:** CANONICAL  
+**Версия:** 1.1.0
 
 © Dextr Group
+
+## История изменений
+
+| Версия | Дата | Изменение |
+|---|---|---|
+| 1.0.0 | — | Первоначальная редакция, устанавливавшая английский как официальный язык |
+| 1.1.0 | 2026-11-23 | Русский установлен как нормативный язык; переводы определены как справочные; документ переведён на русский язык |
