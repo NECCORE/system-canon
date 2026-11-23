@@ -10,12 +10,10 @@
 |---|---|---|---|---|
 | SC-000 | System Canon — Обложка | CANONICAL | 1.1.1 | [SC-000](docs/SC-000_SYSTEM_CANON.md) |
 | SC-001 | Манифест System Canon | CANONICAL | 1.1.0 | [SC-001](docs/SC-001_MANIFEST.md) |
-| SC-002 | Конституция System Canon | CANONICAL | 1.1.1 | [SC-002](docs/SC-002_CONSTITUTION.md) |
+| SC-002 | Конституция System Canon | CANONICAL | 1.2.0 | [SC-002](docs/SC-002_CONSTITUTION.md) |
 | SC-003 | Глоссарий System Canon | CANONICAL | 1.1.1 | [SC-003](docs/SC-003_GLOSSARY.md) |
 | SC-004 | Шаблон документа | CANONICAL | 1.1.0 | [SC-004](docs/SC-004_DOCUMENT%20TEMPLATE.md) |
 | SC-005 | Терминология | CANONICAL | 1.1.0 | [SC-005](docs/SC-005_TERMINOLOGY.md) |
-| SC-014 | Минимальная формальная модель документа System Canon | CANONICAL | 0.1.0 | [SC-014](docs/SC-014_MINIMAL_FORMAL_MODEL_RU.md) |
-| SC-015 | Правила проверки соответствия документов System Canon | CANONICAL | 0.1.0 | [SC-015](docs/SC-015_CONFORMANCE_CHECK_RU.md) |
 
 ## 2. Теория ядра
 
@@ -23,7 +21,10 @@
 
 ## 2.1. Формальное ядро документа
 
-SC-014 и SC-015 определяют минимальную модель документа и правила проверки соответствия.
+| Идентификатор | Название | Статус | Версия | Файл |
+|---|---|---|---|---|
+| SC-014 | Минимальная формальная модель документа System Canon | CANONICAL | 0.1.0 | [SC-014](docs/SC-014_MINIMAL_FORMAL_MODEL_RU.md) |
+| SC-015 | Правила проверки соответствия документов System Canon | CANONICAL | 0.1.0 | [SC-015](docs/SC-015_CONFORMANCE_CHECK_RU.md) |
 
 ## 3. Формальный язык
 
@@ -37,8 +38,8 @@ SC-014 и SC-015 определяют минимальную модель док
 
 | Идентификатор | Название | Статус | Версия | Файл |
 |---|---|---|---|---|
-| SC-016 | Канон интеграции и синхронизации репозиториев | CANONICAL | 1.5.0 | [SC-016](docs/SC-016_REPOSITORY_INTEGRATION_CANON_RU.md) |
-| SC-017 | Канон ведения, согласованности и сохранности документации | CANONICAL | 1.5.0 | [SC-017](docs/SC-017_DOCUMENTATION_BRANCH_POLICY_RU.md) |
+| SC-016 | Канон интеграции и синхронизации репозиториев | CANONICAL | 1.6.0 | [SC-016](docs/SC-016_REPOSITORY_INTEGRATION_CANON_RU.md) |
+| SC-017 | Канон ведения, согласованности и сохранности документации | CANONICAL | 1.6.0 | [SC-017](docs/SC-017_DOCUMENTATION_BRANCH_POLICY_RU.md) |
 | SC-018 | Канон пересмотра архитектурных и инженерных решений | CANONICAL | 1.0.0 | [SC-018](docs/SC-018_ARCHITECTURAL_ENGINEERING_DECISION_REVIEW_RU.md) |
 
 ## 6. Справочные материалы
