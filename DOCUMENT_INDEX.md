@@ -41,6 +41,7 @@
 | SC-016 | Канон интеграции и синхронизации репозиториев | CANONICAL | 1.6.0 | [SC-016](docs/SC-016_REPOSITORY_INTEGRATION_CANON_RU.md) |
 | SC-017 | Канон ведения, согласованности и сохранности документации | CANONICAL | 1.6.0 | [SC-017](docs/SC-017_DOCUMENTATION_BRANCH_POLICY_RU.md) |
 | SC-018 | Канон пересмотра архитектурных и инженерных решений | CANONICAL | 1.0.0 | [SC-018](docs/SC-018_ARCHITECTURAL_ENGINEERING_DECISION_REVIEW_RU.md) |
+| SC-019 | Канонический процесс архитектурного проектирования и эволюции систем | CANONICAL | 1.0.0 | [SC-019](docs/SC-019_ARCHITECTURE_DESIGN_AND_EVOLUTION_PROCESS_RU.md) |
 
 ## 6. Справочные материалы
 
