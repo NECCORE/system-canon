@@ -14,10 +14,16 @@
 | SC-003 | Глоссарий System Canon | CANONICAL | 1.1.1 | [SC-003](docs/SC-003_GLOSSARY.md) |
 | SC-004 | Шаблон документа | CANONICAL | 1.1.0 | [SC-004](docs/SC-004_DOCUMENT%20TEMPLATE.md) |
 | SC-005 | Терминология | CANONICAL | 1.1.0 | [SC-005](docs/SC-005_TERMINOLOGY.md) |
+| SC-014 | Минимальная формальная модель документа System Canon | CANONICAL | 0.1.0 | [SC-014](docs/SC-014_MINIMAL_FORMAL_MODEL_RU.md) |
+| SC-015 | Правила проверки соответствия документов System Canon | CANONICAL | 0.1.0 | [SC-015](docs/SC-015_CONFORMANCE_CHECK_RU.md) |
 
 ## 2. Теория ядра
 
 Зарезервировано. Документы не опубликованы.
+
+## 2.1. Формальное ядро документа
+
+SC-014 и SC-015 определяют минимальную модель документа и правила проверки соответствия.
 
 ## 3. Формальный язык
 
