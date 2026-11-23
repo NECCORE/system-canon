@@ -1,127 +1,103 @@
 # SC-000 — SYSTEM CANON
 
-**Document ID:** SC-000  
-**Title:** Cover  
-**Status:** CANONICAL  
-**Version:** 1.0.0  
-**Language:** English  
-**Category:** Foundation
+**Идентификатор документа:** SC-000  
+**Название:** Обложка  
+**Статус:** CANONICAL  
+**Версия:** 1.1.0  
+**Язык:** Русский  
+**Категория:** Фундамент
 
 ---
 
 # System Canon
 
-## A Canonical Framework for Scientific, Engineering, and Computational Systems
+## Каноническая основа для научных, инженерных и вычислительных систем
 
----
+## Описание
 
-## Description
+System Canon — открытая, технологически независимая спецификация, устанавливающая каноническую основу для описания научных, инженерных, вычислительных и детерминированных систем.
 
-System Canon is an open, technology-independent specification that establishes a canonical framework for describing scientific, engineering, computational, and deterministic systems.
+Спецификация определяет структурированную основу для создания согласованной, воспроизводимой и долговременно сопровождаемой документации, независимой от технологий реализации.
 
-The specification defines a structured foundation for creating consistent, reproducible, and long-term maintainable documentation independent of implementation technologies.
+## Сведения о публикации
 
----
+- Проект: System Canon
+- Организация: Dextr Group
+- Репозиторий: GitLab
+- Статус публикации: публичный
+- Версия документа: 1.1.0
+- Серия документов: Фундамент
 
-## Publication Information
+## Канонические документы
 
-**Project:** System Canon
+| Идентификатор | Документ |
+|---|---|
+| SC-000 | Обложка |
+| SC-001 | Манифест |
+| SC-002 | Конституция |
+| SC-003 | Глоссарий |
+| SC-004 | Шаблон документа |
+| SC-005 | Терминология |
 
-**Organization:** Dextr Group
+## Назначение
 
-**Repository:** GitLab
+Настоящий документ является официальной обложкой спецификации System Canon, идентифицирует публикацию и служит входной точкой к полной спецификации.
 
-**Publication Status:** Public
-
-**Current Version:** 1.0.0
-
-**Document Series:** Foundation
-
----
-
-## Canonical Documents
-
-| ID | Document |
-|----|----------|
-| SC-000 | Cover |
-| SC-001 | Manifest |
-| SC-002 | Constitution |
-| SC-003 | Glossary |
-| SC-004 | Document Template |
-| SC-005 | Terminology |
-
----
-
-## Purpose
-
-This document serves as the official cover page of the System Canon specification.
-
-It identifies the publication, establishes its canonical identity, and provides the entry point to the complete specification.
-
----
-
-## Document Hierarchy
+## Иерархия документов
 
 ```text
-SC-000  Cover
-      ↓
-SC-001  Manifest
-      ↓
-SC-002  Constitution
-      ↓
-SC-003  Glossary
-      ↓
-SC-004  Document Template
-      ↓
-SC-005  Terminology
-      ↓
-Core Specifications
-      ↓
-Engineering Standards
-      ↓
-Reference Library
+SC-000  Обложка
+  ↓
+SC-001  Манифест
+  ↓
+SC-002  Конституция
+  ↓
+SC-003  Глоссарий
+  ↓
+SC-004  Шаблон документа
+  ↓
+SC-005  Терминология
+  ↓
+Основные спецификации
+  ↓
+Инженерные стандарты
+  ↓
+Справочная библиотека
 ```
 
----
+## Официальный репозиторий
 
-## Official Repository
+Официальный репозиторий содержит канонические спецификации, рабочие материалы, исторические архивы, справочные материалы и историю выпусков. Фактическая структура определяется опубликованным деревом репозитория и индексом документов.
 
-The official repository contains:
+## Политика публикации
 
-- Canonical specifications
-- Working drafts
-- Historical archives
-- Reference materials
-- Release history
+Каждый официальный выпуск System Canon представляет собой устойчивый канонический снимок. Опубликованные выпуски сохраняются для исторического обращения и не переписываются задним числом.
 
----
+## Цитирование
 
-## Publication Policy
+Метаданные цитирования и DOI назначаются официальным архивным выпускам, опубликованным через Zenodo, если такая архивная публикация фактически выполнена.
 
-Every official release of System Canon represents a stable canonical snapshot.
+## Нормативная сила
 
-Published releases are permanently archived and remain available for historical reference.
+Спецификация регулируется Конституцией System Canon (SC-002). Все канонические документы получают нормативную силу в соответствии с Конституцией и установленной иерархией.
 
----
+## ЧЕМ НЕ ЯВЛЯЕТСЯ
 
-## Citation
+Настоящий документ:
+- не является полной спецификацией System Canon;
+- не заменяет Конституцию, Манифест или отдельные нормативные документы;
+- не подтверждает выпуск версии стандарта 1.0.0 только фактом существования обложки;
+- не описывает техническую реализацию сверх требований специализированных документов.
 
-Citation metadata and DOI information are assigned to official archived releases published through Zenodo.
-
----
-
-## Authority
-
-The System Canon specification is governed by the **System Canon Constitution (SC-002)**.
-
-All canonical documents derive their authority from the Constitution.
-
----
-
-**Organization:** Dextr Group
-
-**Status:** CANONICAL
-
-**Version:** 1.0.0
+**Организация:** Dextr Group  
+**Статус:** CANONICAL  
+**Версия:** 1.1.0
 
 © Dextr Group
+
+## История изменений
+
+| Версия | Дата | Изменение |
+|---|---|---|
+| 1.0.0 | — | Первоначальная редакция |
+| 1.1.0 | 2026-11-23 | Перевод на русский язык; добавлен раздел «ЧЕМ НЕ ЯВЛЯЕТСЯ»; уточнены сведения о публикации |

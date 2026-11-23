@@ -1,298 +1,127 @@
-# SC-003 — SYSTEM CANON GLOSSARY
+# SC-003 — ГЛОССАРИЙ SYSTEM CANON
 
-**Document ID:** SC-003  
-**Title:** System Canon Glossary  
-**Status:** CANONICAL  
-**Version:** 1.0.0  
-**Language:** English  
-**Category:** Foundation
-
----
-
-# Purpose
-
-This glossary defines the official terminology of the System Canon.
-
-The purpose of this document is to ensure that every canonical document uses the same concepts with the same meanings.
-
-Unless explicitly stated otherwise, all System Canon documents shall use the definitions provided in this glossary.
+**Идентификатор документа:** SC-003  
+**Название:** Глоссарий System Canon  
+**Статус:** CANONICAL  
+**Версия:** 1.1.0  
+**Язык:** Русский  
+**Категория:** Фундамент
 
 ---
 
-# Glossary
+## Назначение
 
----
+Настоящий глоссарий определяет официальную терминологию System Canon. Его цель — обеспечить использование одинаковых понятий в одинаковом значении во всех канонических документах.
 
-## Archive
+Если явно не установлено иное, документы System Canon должны использовать определения настоящего глоссария.
 
-A permanent historical record of a released document or specification.
+## Термины и определения
 
-Archived documents remain publicly accessible and are never deleted.
+**Архив.** Постоянная историческая запись опубликованного документа или спецификации. Архивные документы сохраняются для исторического обращения.
 
----
+**Глоссарий.** Официальная совокупность утверждённых определений, используемых в спецификации.
 
-## Canon
+**Детерминированность.** Свойство, при котором одинаковые входные данные, предположения и условия всегда приводят к одинаковым результатам. Детерминированность является фундаментальным принципом System Canon.
 
-The official body of approved documents that collectively constitute the System Canon specification.
+**Документ.** Структурированная единица информации в репозитории System Canon. Документы могут иметь различные статусы на протяжении жизненного цикла.
 
----
+**Дискуссия.** Документ или процесс, используемый для оценки идей до формального утверждения. Документы обсуждения не имеют канонической нормативной силы.
 
-## Canonical
+**Канон.** Официальная совокупность утверждённых документов, которые в совокупности образуют спецификацию System Canon.
 
-Having official status within the System Canon.
+**Канонический.** Обладающий официальным статусом в System Canon. Канонический документ признан частью официальной спецификации.
 
-A canonical document is an approved specification recognized as part of the official System Canon.
+**Каноническая нормативная сила.** Нормативная сила, предоставляемая официально опубликованным каноническим документам. Её источник — Конституция System Canon.
 
----
+**Канонический документ.** Документ, официально утверждённый и опубликованный в составе спецификации System Canon.
 
-## Canonical Authority
+**Канонический выпуск.** Устойчивый публичный выпуск одного или нескольких канонических документов, представляющий постоянный исторический снимок.
 
-The authority granted to officially released canonical documents.
+**Конституция.** Высший управляющий документ System Canon, определяющий идентичность, управление, нормативную силу и развитие спецификации.
 
-Canonical authority originates from the System Canon Constitution.
+**Метаданные.** Структурированная информация, описывающая документ: идентификатор, версия, статус, язык, категория и сведения о публикации.
 
----
+**Манифест.** Фундаментальный документ, описывающий назначение, мотивацию и видение System Canon.
 
-## Canonical Document
+**Определение.** Точная формулировка, устанавливающая значение понятия. Определения должны быть детерминированными, однозначными и технологически независимыми.
 
-A document that has been officially approved and published as part of the System Canon specification.
+**Основа (Foundation).** Совокупность документов, определяющих идентичность, управление, терминологию и принципы System Canon.
 
----
+**Предложение.** Документ, представленный для рассмотрения до получения канонического статуса. Предложения не обладают канонической нормативной силой.
 
-## Canonical Release
+**Принцип.** Фундаментальное инженерное или философское правило, направляющее проектирование и развитие System Canon.
 
-A stable public release of one or more canonical documents.
+**Реализация.** Практическое воплощение спецификации. Реализации следуют спецификации, но не определяют её.
 
-Each canonical release represents a permanent historical snapshot.
+**Репозиторий.** Официальное публичное место хранения проекта System Canon. Может содержать канонические документы, рабочие материалы, архив и вспомогательные материалы.
 
----
+**Редакция.** Документированное изменение существующего документа, вносящее вклад в историю версий.
 
-## Constitution
+**Выпуск (релиз).** Опубликованный снимок одного или нескольких документов. Выпуски версионируются и сохраняются в архиве.
 
-The supreme governing document of the System Canon.
+**Стандарт.** Устойчивая спецификация, предназначенная для единообразного и повторяемого применения независимыми реализациями.
 
-The Constitution defines the identity, governance, authority, and evolution of the specification.
+**Спецификация.** Формально структурированный документ, описывающий правила, определения, требования или модели и предназначенный для точного, воспроизводимого и независимого от реализации описания.
 
----
+**Статус.** Состояние документа в жизненном цикле. Примеры:
+- WORKING — рабочий материал;
+- PROPOSAL — предложение;
+- DISCUSSION — обсуждение;
+- CANONICAL — канонический документ;
+- ARCHIVED — архивный документ;
+- SUPERSEDED — заменённый документ.
 
-## Definition
+**System Canon.** Открытая, технологически независимая спецификация, предоставляющая каноническую основу для описания научных, инженерных, вычислительных и детерминированных систем. Это официальное название проекта.
 
-A precise statement establishing the meaning of a concept.
+**Терминология.** Полная совокупность утверждённых терминов, используемых в System Canon.
 
-Definitions shall be deterministic, unambiguous, and technology-independent.
+**Управление.** Система правил, регулирующих создание, рассмотрение, утверждение, публикацию и сопровождение канонических документов.
 
----
+**Версия.** Постоянный идентификатор состояния документа или выпуска в определённый момент времени.
 
-## Determinism
+**Рабочий документ.** Документ в активной разработке. Он не обладает канонической нормативной силой до официального утверждения и публикации.
 
-The property that identical inputs, assumptions, and conditions always produce identical outcomes.
+**Область действия.** Границы, в пределах которых применима спецификация или документ.
 
-Determinism is a fundamental principle of the System Canon.
+## Правила глоссария
 
----
+1. Каждый термин должен иметь одно официальное определение в пределах конкретного значения.
+2. Определения должны быть технологически независимыми.
+3. Определения не должны допускать неоднозначного толкования.
+4. Канонические документы должны последовательно использовать определения глоссария.
+5. Изменения определений фиксируются новой канонической редакцией с соответствующим версионированием.
+6. Если термин имеет разные значения в разных предметных областях, контекст и различия указываются явно.
 
-## Discussion
+## Связь с другими документами
 
-A document or process used to evaluate ideas before formal approval.
+Регулируется SC-002 — Конституцией System Canon. Поддерживает все фундаментальные документы, основные спецификации, инженерные стандарты и справочные документы.
 
-Discussion documents are not canonical.
+## Дальнейшее расширение
 
----
+Дополнительные термины могут вводиться в последующих канонических редакциях. Существующие определения следует сохранять стабильными, если нет обоснованной необходимости их уточнения или изменения.
 
-## Document
+## ЧЕМ НЕ ЯВЛЯЕТСЯ
 
-A structured unit of information within the System Canon repository.
+Настоящий глоссарий:
+- не является энциклопедией всех предметных областей;
+- не заменяет специализированные словари и определения внешних стандартов;
+- не устанавливает техническую реализацию определяемых понятий;
+- не запрещает вводить новые термины при наличии определения и соблюдении процедуры;
+- не означает, что одно написание всегда обозначает одно понятие вне контекста.
 
-Documents may have different statuses throughout their lifecycle.
+## Нормативная сила
 
----
+Настоящий глоссарий получает нормативную силу от Конституции System Canon (SC-002). Все канонические документы должны использовать терминологию, определённую здесь.
 
-## Foundation
-
-The collection of documents defining the identity, governance, terminology, and principles of the System Canon.
-
----
-
-## Glossary
-
-The official collection of approved definitions used throughout the specification.
-
----
-
-## Governance
-
-The system of rules governing the creation, review, approval, publication, and maintenance of canonical documents.
-
----
-
-## Implementation
-
-A practical realization of a specification.
-
-Implementations follow the specification but do not define it.
-
----
-
-## Manifest
-
-A foundational document describing the purpose, motivation, and vision of the System Canon.
-
----
-
-## Metadata
-
-Structured information describing a document.
-
-Examples include identifiers, version numbers, status, language, category, and publication information.
-
----
-
-## Principle
-
-A fundamental engineering or philosophical rule guiding the design and evolution of the System Canon.
-
----
-
-## Proposal
-
-A document submitted for consideration prior to becoming canonical.
-
-Proposals have no canonical authority.
-
----
-
-## Release
-
-A published snapshot of one or more documents.
-
-Releases are versioned and permanently archived.
-
----
-
-## Repository
-
-The official public storage location of the System Canon project.
-
-The repository contains canonical documents, drafts, historical archives, and supporting materials.
-
----
-
-## Revision
-
-A documented modification to an existing document.
-
-Each revision contributes to the version history.
-
----
-
-## Scope
-
-The boundaries within which a specification or document is applicable.
-
----
-
-## Specification
-
-A formally structured document describing rules, definitions, requirements, or models.
-
-Specifications are intended to be precise, reproducible, and implementation-independent.
-
----
-
-## Standard
-
-A stable specification intended for consistent and repeatable application across independent implementations.
-
----
-
-## Status
-
-The lifecycle state of a document.
-
-Examples include:
-
-- WORKING
-- PROPOSAL
-- DISCUSSION
-- CANONICAL
-- ARCHIVED
-- SUPERSEDED
-
----
-
-## System Canon
-
-An open, technology-independent specification that provides a canonical framework for describing scientific, engineering, computational, and deterministic systems.
-
----
-
-## Terminology
-
-The complete set of approved terms used throughout the System Canon.
-
----
-
-## Version
-
-A permanent identifier representing the state of a document or release at a specific point in time.
-
----
-
-## Working Document
-
-A document under active development.
-
-Working documents have no canonical authority until officially approved.
-
----
-
-# Glossary Rules
-
-The following rules apply to this glossary:
-
-1. Every term shall have exactly one official definition.
-2. Definitions shall be technology-independent.
-3. Definitions shall avoid ambiguity.
-4. Canonical documents shall use glossary definitions consistently.
-5. Changes to glossary definitions require a new canonical release.
-
----
-
-# Relationship to Other Documents
-
-This glossary is governed by:
-
-- SC-002 — System Canon Constitution
-
-This glossary supports:
-
-- All Foundation documents
-- All Core Specifications
-- All Engineering Standards
-- All Reference Documents
-
----
-
-# Future Expansion
-
-Additional terms may be introduced through future canonical releases.
-
-Existing definitions should remain stable whenever possible to preserve long-term consistency.
-
----
-
-# Authority
-
-This glossary derives its authority from the System Canon Constitution (SC-002).
-
-All canonical documents shall use the terminology defined herein.
-
----
-
-**Authority:** Dextr Group
-
-**Document Status:** CANONICAL
-
-**Version:** 1.0.0
+**Организация:** Dextr Group  
+**Статус:** CANONICAL  
+**Версия:** 1.1.0
 
 © Dextr Group
+
+## История изменений
+
+| Версия | Дата | Изменение |
+|---|---|---|
+| 1.0.0 | — | Первоначальная редакция |
+| 1.1.0 | 2026-11-23 | Перевод на русский язык; уточнены определения и добавлен раздел «ЧЕМ НЕ ЯВЛЯЕТСЯ» |

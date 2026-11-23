@@ -1,164 +1,127 @@
-# SC-001 — SYSTEM CANON MANIFEST
+# SC-001 — МАНИФЕСТ SYSTEM CANON
 
-**Document ID:** SC-001  
-**Title:** System Canon Manifest  
-**Status:** CANONICAL  
-**Version:** 1.0.0  
-**Language:** English  
-**Category:** Foundation
-
----
-
-# Manifest
-
-Every generation inherits knowledge.
-
-Few generations preserve it.
-
-Even fewer preserve it in a form that remains understandable, reproducible, and useful decades later.
-
-Scientific discoveries, engineering achievements, and computational systems often disappear not because they were incorrect, but because they were documented inconsistently, fragmented across technologies, or tightly coupled to the tools of their time.
-
-System Canon was created to address this problem.
-
-It is founded on a simple belief:
-
-Knowledge deserves a stable architecture.
-
-The purpose of System Canon is not to replace existing technologies, programming languages, documentation systems, or engineering methodologies.
-
-Its purpose is to provide a common canonical foundation upon which they can be described, understood, preserved, and evolved.
-
-System Canon separates knowledge from implementation.
-
-Technologies evolve.
-
-Programming languages change.
-
-Software becomes obsolete.
-
-Platforms disappear.
-
-Canonical knowledge should not.
+**Идентификатор документа:** SC-001  
+**Название:** Манифест System Canon  
+**Статус:** CANONICAL  
+**Версия:** 1.1.0  
+**Язык:** Русский  
+**Категория:** Фундамент
 
 ---
 
-# Why System Canon Exists
+# Манифест
 
-Modern engineering suffers from fragmentation.
+Каждое поколение наследует знания.
 
-Projects frequently invent incompatible documentation formats, inconsistent terminology, and isolated architectural models.
+Немногие поколения сохраняют их.
 
-As projects grow, their knowledge becomes increasingly difficult to maintain, reproduce, and transfer.
+И ещё меньше поколений сохраняют их в форме, которая остаётся понятной, воспроизводимой и полезной спустя десятилетия.
 
-System Canon exists to establish a common language for documenting systems in a deterministic, consistent, and technology-independent manner.
+Научные открытия, инженерные достижения и вычислительные системы часто исчезают не потому, что были ошибочными, а потому, что их документировали несогласованно, фрагментировали между технологиями или слишком тесно связывали с инструментами своего времени.
 
-Its objective is not merely documentation.
+System Canon создан для решения этой проблемы.
 
-Its objective is the preservation of engineering knowledge.
+В его основе лежит простое убеждение:
 
----
+**Знания заслуживают устойчивой архитектуры.**
 
-# Core Beliefs
+Цель System Canon — не заменять существующие технологии, языки программирования, системы документирования или инженерные методологии. Его цель — предоставить общую каноническую основу, на которой знания и системы могут быть описаны, поняты, сохранены и развиты.
 
-System Canon is founded upon the following beliefs.
+System Canon отделяет знание от реализации.
 
-Knowledge should outlive its implementation.
+Технологии развиваются. Языки программирования меняются. Программное обеспечение устаревает. Платформы исчезают.
 
-Architecture should outlive technology.
+Каноническое знание не должно исчезать вместе с ними.
 
-Specifications should outlive software.
+## Зачем существует System Canon
 
-Documentation should outlive programming languages.
+Современная инженерная деятельность страдает от фрагментации. Проекты часто создают несовместимые форматы документации, несогласованную терминологию и изолированные архитектурные модели.
 
-Standards should outlive individual organizations.
+По мере роста проектов их знания становится всё труднее сопровождать, воспроизводить и передавать.
 
-Every canonical document should remain understandable regardless of the implementation technologies that surround it.
+System Canon существует для формирования общего языка документирования систем детерминированным, согласованным и технологически независимым способом.
 
----
+Его задача — не просто документирование. Его задача — сохранение инженерного знания.
 
-# Our Commitment
+## Основные убеждения
 
-System Canon is committed to:
+- знания должны переживать свои реализации;
+- архитектура должна переживать технологии;
+- спецификации должны переживать программное обеспечение;
+- документация должна переживать языки программирования;
+- стандарты должны переживать отдельные организации;
+- каждый канонический документ должен оставаться понятным независимо от технологий реализации.
 
-- clarity over complexity;
-- determinism over ambiguity;
-- consistency over convenience;
-- transparency over opacity;
-- evolution over reinvention;
-- permanence over temporary trends.
+## Наши обязательства
 
-Every canonical document is expected to contribute to these goals.
+System Canon придерживается следующих приоритетов:
+- ясность вместо сложности;
+- детерминированность вместо неоднозначности;
+- согласованность вместо краткосрочного удобства;
+- прозрачность вместо непрозрачности;
+- развитие вместо постоянного переизобретения;
+- долговечность вместо временных тенденций.
 
----
+Каждый канонический документ должен вносить вклад в достижение этих целей.
 
-# Long-Term Vision
+## Долгосрочное видение
 
-System Canon is designed as a long-term public specification.
+System Canon создаётся как долгосрочная публичная спецификация. Его архитектура намеренно избегает искусственных ограничений, которые могли бы сдерживать дальнейшее развитие.
 
-Its architecture intentionally avoids artificial limitations that would restrict future development.
+Проект стремится сформировать долговечную основу, способную поддерживать научные, инженерные, вычислительные и междисциплинарные знания на протяжении десятилетий.
 
-The project seeks to establish a durable foundation capable of supporting scientific, engineering, computational, and interdisciplinary knowledge for decades to come.
+Ценность System Canon измеряется не количеством документов, а согласованностью, надёжностью и долговечностью сохраняемых знаний.
 
-The value of System Canon will not be measured by the number of documents it contains, but by the consistency, reliability, and longevity of the knowledge it preserves.
+## Область применения
 
----
+System Canon может применяться для описания:
+- научных теорий;
+- инженерных систем;
+- вычислительных архитектур;
+- программных и аппаратных спецификаций;
+- математических моделей;
+- стандартов документирования;
+- междисциплинарных исследований.
 
-# Scope
+Спецификация сохраняет независимость от конкретных способов реализации.
 
-System Canon may be applied to:
+## Открытость
 
-- scientific theories;
-- engineering systems;
-- computational architectures;
-- software specifications;
-- hardware specifications;
-- mathematical frameworks;
-- documentation standards;
-- interdisciplinary research.
+System Canon развивается открыто. Его документы, редакции и выпуски предназначены для публичного доступа.
 
-The specification intentionally remains independent of any particular implementation.
+Конструктивное обсуждение, технический анализ и независимые реализации приветствуются, если они повышают качество и устойчивость спецификации.
 
----
+## Ответственность
 
-# Openness
+Сопровождающие System Canon отвечают за сохранение целостности спецификации.
 
-System Canon is developed openly.
+Каждый канонический выпуск должен отдавать приоритет долгосрочной согласованности перед краткосрочным удобством. Каждая редакция должна сохранять историческую преемственность проекта. Каждая опубликованная версия становится частью постоянной исторической записи.
 
-Its documents, revisions, and releases are intended to remain publicly accessible.
+## Заключение
 
-Constructive discussion, technical review, and independent implementation are welcomed when they contribute to the quality and stability of the specification.
+System Canon — не просто собрание документов. Это обязательство сохранять знания в форме, которая остаётся понятной, воспроизводимой и полезной для последующих поколений.
 
----
+Его цель — не определять, как должны развиваться технологии, а обеспечивать структурированность, согласованность и долговечность знаний по мере изменения технологий.
 
-# Responsibility
+## ЧЕМ НЕ ЯВЛЯЕТСЯ
 
-The maintainers of System Canon accept the responsibility to preserve the integrity of the specification.
+Манифест:
+- не является технической спецификацией реализации;
+- не устанавливает конкретный язык программирования, платформу или инструмент;
+- не заменяет Конституцию System Canon и не обладает более высокой нормативной силой;
+- не означает, что любое предложение автоматически становится каноническим;
+- не требует сохранять неэффективные решения только ради исторической преемственности.
 
-Every canonical release shall prioritize long-term consistency over short-term convenience.
-
-Every revision shall respect the historical continuity of the project.
-
-Every published version becomes part of the permanent historical record.
-
----
-
-# Closing Statement
-
-System Canon is not merely a collection of documents.
-
-It is a commitment to preserving knowledge in a form that remains understandable, reproducible, and useful across generations.
-
-Its purpose is not to define how technologies should evolve.
-
-Its purpose is to ensure that human knowledge remains structured, coherent, and enduring as technologies continue to change.
-
----
-
-**Authority:** Dextr Group
-
-**Document Status:** CANONICAL
-
-**Version:** 1.0.0
+**Нормативная основа:** SC-002 — Конституция System Canon  
+**Организация:** Dextr Group  
+**Статус:** CANONICAL  
+**Версия:** 1.1.0
 
 © Dextr Group
+
+## История изменений
+
+| Версия | Дата | Изменение |
+|---|---|---|
+| 1.0.0 | — | Первоначальная редакция |
+| 1.1.0 | 2026-11-23 | Перевод на русский язык; добавлен раздел «ЧЕМ НЕ ЯВЛЯЕТСЯ»; сохранён исходный смысл |
