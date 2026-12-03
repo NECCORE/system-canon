@@ -6,14 +6,14 @@
 
 ## 1. Фундамент
 
-| Идентификатор | Название | Статус | Версия | Файл |
+| Идентификатор | Название | Тип | Категория | Статус | Версия | Файл |
 |---|---|---|---|---|
-| SC-000 | System Canon — Обложка | CANONICAL | 1.1.1 | [SC-000](docs/SC-000_SYSTEM_CANON.md) |
-| SC-001 | Манифест System Canon | CANONICAL | 1.1.0 | [SC-001](docs/SC-001_MANIFEST.md) |
-| SC-002 | Конституция System Canon | CANONICAL | 1.3.0 | [SC-002](docs/SC-002_CONSTITUTION.md) |
-| SC-003 | Глоссарий System Canon | CANONICAL | 1.1.1 | [SC-003](docs/SC-003_GLOSSARY.md) |
-| SC-004 | Шаблон документа | CANONICAL | 1.2.1 | [SC-004](docs/SC-004_DOCUMENT%20TEMPLATE.md) |
-| SC-005 | Терминология | CANONICAL | 1.1.0 | [SC-005](docs/SC-005_TERMINOLOGY.md) |
+| SC-000 | System Canon — Обложка | Идентификационный документ (обложка) | Фундамент | CANONICAL | 1.1.2 | [SC-000](docs/SC-000_SYSTEM_CANON.md) |
+| SC-001 | Манифест System Canon | Манифест | Фундамент | CANONICAL | 1.1.1 | [SC-001](docs/SC-001_MANIFEST.md) |
+| SC-002 | Конституция System Canon | Конституция | Фундамент | CANONICAL | 1.4.0 | [SC-002](docs/SC-002_CONSTITUTION.md) |
+| SC-003 | Глоссарий System Canon | Глоссарий | Фундамент | CANONICAL | 1.2.0 | [SC-003](docs/SC-003_GLOSSARY.md) |
+| SC-004 | Шаблон документа | Нормативный шаблон | Фундамент | CANONICAL | 1.3.0 | [SC-004](docs/SC-004_DOCUMENT%20TEMPLATE.md) |
+| SC-005 | Терминология | Стандарт терминологии | Фундамент | CANONICAL | 1.2.0 | [SC-005](docs/SC-005_TERMINOLOGY.md) |
 
 ## 2. Теория ядра
 
@@ -21,10 +21,10 @@
 
 ## 2.1. Формальное ядро документа
 
-| Идентификатор | Название | Статус | Версия | Файл |
+| Идентификатор | Название | Тип | Категория | Статус | Версия | Файл |
 |---|---|---|---|---|
-| SC-014 | Минимальная формальная модель документа System Canon | CANONICAL | 0.1.0 | [SC-014](docs/SC-014_MINIMAL_FORMAL_MODEL_RU.md) |
-| SC-015 | Правила проверки соответствия документов System Canon | CANONICAL | 0.1.0 | [SC-015](docs/SC-015_CONFORMANCE_CHECK_RU.md) |
+| SC-014 | Минимальная формальная модель документа System Canon | Формальная модель | Формальное ядро | CANONICAL | 0.2.0 | [SC-014](docs/SC-014_MINIMAL_FORMAL_MODEL_RU.md) |
+| SC-015 | Правила проверки соответствия документов System Canon | Методика проверки соответствия | Формальное ядро | CANONICAL | 0.2.0 | [SC-015](docs/SC-015_CONFORMANCE_CHECK_RU.md) |
 
 ## 3. Формальный язык
 
@@ -36,12 +36,12 @@
 
 ## 5. Архитектура и инженерия
 
-| Идентификатор | Название | Статус | Версия | Файл |
+| Идентификатор | Название | Тип | Категория | Статус | Версия | Файл |
 |---|---|---|---|---|
-| SC-016 | Канон интеграции и синхронизации репозиториев | CANONICAL | 1.6.0 | [SC-016](docs/SC-016_REPOSITORY_INTEGRATION_CANON_RU.md) |
-| SC-017 | Канон ведения, согласованности и сохранности документации | CANONICAL | 1.6.0 | [SC-017](docs/SC-017_DOCUMENTATION_BRANCH_POLICY_RU.md) |
-| SC-018 | Канон пересмотра архитектурных и инженерных решений | CANONICAL | 1.0.0 | [SC-018](docs/SC-018_ARCHITECTURAL_ENGINEERING_DECISION_REVIEW_RU.md) |
-| SC-019 | Канонический процесс архитектурного проектирования и эволюции систем | CANONICAL | 1.1.0 | [SC-019](docs/SC-019_ARCHITECTURE_DESIGN_AND_EVOLUTION_PROCESS_RU.md) |
+| SC-016 | Канон интеграции и синхронизации репозиториев | Организационный канон интеграции | Организационный профиль DEXTR-GROUP | CANONICAL | 1.6.1 | [SC-016](docs/SC-016_REPOSITORY_INTEGRATION_CANON_RU.md) |
+| SC-017 | Канон ведения, согласованности и сохранности документации | Организационный канон управления документацией | Организационный профиль DEXTR-GROUP | CANONICAL | 1.6.1 | [SC-017](docs/SC-017_DOCUMENTATION_BRANCH_POLICY_RU.md) |
+| SC-018 | Канон пересмотра архитектурных и инженерных решений | Нормативный инженерный канон | Архитектура и инженерия | CANONICAL | 1.0.1 | [SC-018](docs/SC-018_ARCHITECTURAL_ENGINEERING_DECISION_REVIEW_RU.md) |
+| SC-019 | Канонический процесс архитектурного проектирования и эволюции систем | Нормативная спецификация процесса | Архитектура и инженерия | CANONICAL | 1.2.1 | [SC-019](docs/SC-019_ARCHITECTURE_DESIGN_AND_EVOLUTION_PROCESS_RU.md) |
 
 ## 6. Справочные материалы
 
