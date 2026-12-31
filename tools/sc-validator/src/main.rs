@@ -22,7 +22,7 @@ fn table_cells(line: &str) -> Vec<String> {
     trimmed.trim_start_matches('|').trim_end_matches('|').split('|').map(|v| v.trim().to_string()).collect()
 }
 fn is_separator_row(cells: &[String]) -> bool {
-    !cells.is_empty() && cells.iter().all(|v| v.replace(':', "").replace('-', "").trim().is_empty())
+    !cells.is_empty() && cells.iter().all(|v| v.replace([' :', '-'], "").trim().is_empty())
 }
 fn link_target(cell: &str) -> Option<String> {
     let start = cell.find("](")? + 2;
@@ -277,7 +277,7 @@ fn anchors_for(content:&str)->BTreeSet<String> {
     let mut anchors=BTreeSet::new(); let mut in_fence=false;
     for line in content.lines() {
         let trimmed=line.trim();
-        if is_fence(trimmed) {in_fence=!in_fence;continue;}
+        if is_fence(trimmed) {in_fence = !in_fence;continue;}
         if in_fence {continue;}
         if trimmed.starts_with('#') {anchors.insert(heading_slug(trimmed));}
         if let Some(start)=trimmed.find("id=\"") {
@@ -314,7 +314,7 @@ fn validate_target(root:&Path,file:&Path,target:&str,line_no:usize,errors:&mut V
 }
 fn strip_inline_code(line:&str)->String {
     let mut out=String::new();let mut in_code=false;
-    for ch in line.chars(){if ch as u32==96{in_code=!in_code;}else if !in_code{out.push(ch);}}
+    for ch in line.chars(){if ch as u32==96{in_code = !in_code;}else if !in_code{out.push(ch);}}
     out
 }
 fn validate_links(root:&Path,files:&[PathBuf],errors:&mut Vec<String>) {
