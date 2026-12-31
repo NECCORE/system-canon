@@ -184,7 +184,7 @@ fn validate_translations(index: &str, root: &Path, errors: &mut Vec<String>) {
     for (line_no, line) in index.lines().enumerate() {
         let trimmed = line.trim();
         let cells = table_cells(line);
-        if cells.len() >= 2 && cells[0] == "Идентификатор" && cells[1] == "Версия оригинала" {
+        if cells.len() >= 2 && cells[0] == "Идентификатор" && cells[1].starts_with("Версия") {
             in_table = true;
             found_table = true;
             continue;
