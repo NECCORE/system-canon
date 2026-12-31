@@ -23,14 +23,10 @@ jobs:
           rustup toolchain install 1.86.0 --profile minimal --component clippy
           rustup default 1.86.0
 
-      - name: Install pinned Ruby runtime
-        uses: ruby/setup-ruby@0481980f17b760ef6bca5e8c55809102a0af1e5a
-        with:
-          ruby-version: 3.3.8
-
       - name: Install pinned Licensee detector
         run: |
           ruby --version
+          ruby -e 'abort("Expected Ruby 3.3.8, got #{RUBY_VERSION}") unless RUBY_VERSION == "3.3.8"'
           gem install licensee --version 10.1.0 --no-document
           GEM_BIN="$(ruby -e 'puts Gem.user_dir')/bin"
           echo "$GEM_BIN" >> "$GITHUB_PATH"
