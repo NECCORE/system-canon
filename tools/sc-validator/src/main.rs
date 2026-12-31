@@ -323,7 +323,7 @@ fn validate_links(root:&Path,files:&[PathBuf],errors:&mut Vec<String>) {
         let mut in_fence=false;
         for (line_no,line) in content.lines().enumerate() {
             let trimmed=line.trim();
-            if is_fence(trimmed){in_fence=!in_fence;continue;}
+            if is_fence(trimmed){in_fence = !in_fence;continue;}
             if in_fence{continue;}
             if let Some(colon)=trimmed.find("]:") {
                 if trimmed.starts_with('[') {
