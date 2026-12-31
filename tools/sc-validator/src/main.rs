@@ -136,7 +136,7 @@ fn has_required_heading(content: &str) -> bool {
         let trimmed = line.trim();
         if is_fence(trimmed) { in_fence = !in_fence; continue; }
         if in_fence { continue; }
-        if trimmed.starts_with('#') && trimmed.trim_start_matches('#').trim() == "ЧЕМ НЕ ЯВЛЯЕТСЯ" {
+        if trimmed.starts_with('#') && trimmed.trim_start_matches('#').to_uppercase().contains("ЧЕМ НЕ ЯВЛЯЕТСЯ") {
             return true;
         }
     }
@@ -296,8 +296,11 @@ fn validate_target(root:&Path,file:&Path,target:&str,line_no:usize,errors:&mut V
     let parent=file.parent().unwrap_or(root);
     let mut resolved=if decoded.is_empty(){file.to_path_buf()}else{parent.join(decoded)};
     if resolved.is_dir() {
-        let readme=resolved.join("README.md"); let index=resolved.join("index.md");
-        resolved=if readme.exists(){readme}else{index};
+        let readme = resolved.join("README.md");
+        let index = resolved.join("index.md");
+        if readme.exists() { resolved = readme; }
+        else if index.exists() { resolved = index; }
+        else if fragment.is_none() { return; }
     }
     if !resolved.exists() {
         errors.push(format!("SCV-E009: битая локальная ссылка {}:{} -> {}",file.strip_prefix(root).unwrap_or(file).display(),line_no,target));return;
