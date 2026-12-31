@@ -418,5 +418,5 @@ mod tests {
     #[test]fn rejects_broken_anchor(){let r=fixture();fs::write(r.join("README.md"),"[anchor](docs/SC-001.md#missing-anchor)\n").unwrap();assert_code(run(&r),"SCV-E009");cleanup(&r);}
     #[test]fn checks_reference_link_definitions(){let r=fixture();fs::write(r.join("README.md"),"[source]: missing-reference.md\n\n[use][source]\n").unwrap();assert_code(run(&r),"SCV-E009");cleanup(&r);}
     #[test]fn parses_percent_encoded_paths(){let parsed=parse_index("| Идентификатор | Название | Тип | Категория | Статус | Версия | Файл |\n|---|---|---|---|---|---|---|\n| SC-004 | Template | Canon | Core | CANONICAL | 1.0.0 | [SC-004](docs/SC-004_DOCUMENT%20TEMPLATE.md) |").unwrap();assert_eq!(parsed[0].path,"docs/SC-004_DOCUMENT TEMPLATE.md");}
-    #[test]fn ignores_links_inside_code(){let r=fixture();fs::write(r.join("README.md"),"Code: [bad](missing-inline.md)\n\n~~~md\n[bad](missing-fenced.md)\n~~~\n").unwrap();assert!(run(&r).is_ok());cleanup(&r);}
+    #[test]fn ignores_links_inside_code(){let r=fixture();fs::write(r.join("README.md"),"Code: \x60[bad](missing-inline.md)\x60\n\n~~~md\n[bad](missing-fenced.md)\n~~~\n").unwrap();assert!(run(&r).is_ok());cleanup(&r);}
 }
