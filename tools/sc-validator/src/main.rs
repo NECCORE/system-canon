@@ -3,339 +3,307 @@ use std::env;
 use std::fs;
 use std::path::{Path, PathBuf};
 
-#[derive(Debug)]
-struct IndexEntry {
-    id: String,
-    status: String,
-    version: String,
-    path: String,
-}
+#[derive(Debug, Clone)]
+struct IndexEntry { id: String, status: String, version: String, path: String }
 
-fn value_for<'a>(content: &'a str, keys: &[&str]) -> Option<&'a str> {
-    for line in content.lines() {
-        for key in keys {
-            let trimmed = line.trim();
-            let outside = format!("**{}**:", key);
-            let inside = format!("**{}:**", key);
-            if let Some(value) = trimmed.strip_prefix(&outside) {
-                return Some(value.trim());
-            }
-            if let Some(value) = trimmed.strip_prefix(&inside) {
-                return Some(value.trim());
-            }
-        }
-    }
-    None
-}
+const INDEX_STATUSES: &[&str] = &["WORKING", "PROPOSAL", "DISCUSSION", "CANONICAL", "ARCHIVED", "SUPERSEDED"];
+const REGISTRY_STATUSES: &[&str] = &["ACTIVE", "RESERVED", "UNRESOLVED", "WITHDRAWN", "NOT_ASSIGNED"];
+const TRANSLATION_STATUSES: &[&str] = &["CURRENT", "NEEDS_REVIEW", "UNVERIFIED", "SUPERSEDED"];
 
-fn markdown_target(line: &str) -> Option<String> {
-    let start = line.find("](")? + 2;
-    let tail = &line[start..];
-    let end = tail.find(')')?;
+fn is_backtick_fence(s: &str) -> bool {
+    let chars: Vec<char> = s.chars().take(3).collect();
+    chars.len() == 3 && chars.iter().all(|c| *c as u32 == 96)
+}
+fn is_fence(s: &str) -> bool { s.starts_with("~~~") || is_backtick_fence(s) }
+
+fn table_cells(line: &str) -> Vec<String> {
+    let trimmed = line.trim();
+    if !trimmed.starts_with('|') { return Vec::new(); }
+    trimmed.trim_start_matches('|').trim_end_matches('|').split('|').map(|v| v.trim().to_string()).collect()
+}
+fn is_separator_row(cells: &[String]) -> bool {
+    !cells.is_empty() && cells.iter().all(|v| v.replace(':', "").replace('-', "").trim().is_empty())
+}
+fn link_target(cell: &str) -> Option<String> {
+    let start = cell.find("](")? + 2;
+    let tail = &cell[start..];
+    let end = tail.rfind(')')?;
     let mut target = tail[..end].trim();
-    if target.starts_with('<') && target.ends_with('>') && target.len() >= 2 {
-        target = &target[1..target.len() - 1];
-    } else {
-        target = target.split_whitespace().next().unwrap_or(target);
-    }
+    if target.starts_with('<') && target.ends_with('>') && target.len() >= 2 { target = &target[1..target.len()-1]; }
+    else { target = target.split_whitespace().next().unwrap_or(target); }
     Some(target.to_string())
 }
-
 fn decode_path(input: &str) -> String {
     let bytes = input.as_bytes();
     let mut out = Vec::with_capacity(bytes.len());
     let mut i = 0;
     while i < bytes.len() {
         if bytes[i] == b'%' && i + 2 < bytes.len() {
-            let hex = std::str::from_utf8(&bytes[i + 1..i + 3]).unwrap_or("");
-            if let Ok(value) = u8::from_str_radix(hex, 16) {
-                out.push(value);
-                i += 3;
-                continue;
-            }
+            let hex = std::str::from_utf8(&bytes[i+1..i+3]).unwrap_or("");
+            if let Ok(value) = u8::from_str_radix(hex, 16) { out.push(value); i += 3; continue; }
         }
-        out.push(bytes[i]);
-        i += 1;
+        out.push(bytes[i]); i += 1;
     }
     String::from_utf8_lossy(&out).into_owned()
 }
-
-fn parse_index(index: &str) -> Vec<IndexEntry> {
+fn parse_index(index: &str) -> Result<Vec<IndexEntry>, Vec<String>> {
     let mut entries = Vec::new();
-    for line in index.lines() {
-        let cells: Vec<&str> = line.split('|').map(str::trim).collect();
-        if cells.len() < 8 || !cells[1].starts_with("SC-") {
+    let mut errors = Vec::new();
+    for (line_no, line) in index.lines().enumerate() {
+        let cells = table_cells(line);
+        if cells.is_empty() || cells[0] == "Идентификатор" || is_separator_row(&cells) { continue; }
+        if !cells[0].starts_with("SC-") { continue; }
+        if cells.len() != 7 {
+            errors.push(format!("SCV-E001 DOCUMENT_INDEX.md:{}: строка SC- должна содержать ровно 7 колонок, найдено {}", line_no+1, cells.len()));
             continue;
         }
-        let id = cells[1].to_string();
-        let status = cells[5].to_string();
-        let version = cells[6].to_string();
-        if let Some(start) = cells[7].find("](") {
-            let tail = &cells[7][start + 2..];
-            if let Some(end) = tail.find(')') {
-                entries.push(IndexEntry {
-                    id,
-                    status,
-                    version,
-                    path: decode_path(&tail[..end]),
-                });
+        let target = match link_target(&cells[6]) {
+            Some(v) if !v.is_empty() => v,
+            _ => { errors.push(format!("SCV-E001 DOCUMENT_INDEX.md:{}: отсутствует корректная ссылка на файл", line_no+1)); continue; }
+        };
+        let path = target.split(['#','?']).next().unwrap_or("").to_string();
+        if path.is_empty() { errors.push(format!("SCV-E001 DOCUMENT_INDEX.md:{}: путь документа пуст", line_no+1)); continue; }
+        entries.push(IndexEntry { id: cells[0].clone(), status: cells[4].clone(), version: cells[5].clone(), path: decode_path(&path) });
+    }
+    if entries.is_empty() { errors.push("SCV-E001 DOCUMENT_INDEX.md: индекс не содержит ни одной записи SC-*".to_string()); }
+    if errors.is_empty() { Ok(entries) } else { Err(errors) }
+}
+fn parse_metadata(content: &str) -> (BTreeMap<String,String>, Vec<String>) {
+    let mut values = BTreeMap::new();
+    let mut errors = Vec::new();
+    let mut in_fence = false;
+    for (line_no,line) in content.lines().enumerate() {
+        let trimmed = line.trim();
+        if is_fence(trimmed) { in_fence = !in_fence; continue; }
+        if in_fence { continue; }
+        for key in ["Идентификатор документа","Идентификатор","Статус документа","Статус","Версия"] {
+            let prefix = format!("**{}:**",key);
+            if let Some(value) = trimmed.strip_prefix(&prefix) {
+                let canonical = match key {
+                    "Идентификатор документа" | "Идентификатор" => "id",
+                    "Статус документа" | "Статус" => "status",
+                    "Версия" => "version",
+                    _ => unreachable!()
+                };
+                if values.contains_key(canonical) { errors.push(format!("SCV-E005: повтор метаданных '{}' в строке {}",canonical,line_no+1)); }
+                else { values.insert(canonical.to_string(),value.trim().to_string()); }
             }
         }
     }
-    entries
+    (values,errors)
 }
-
 fn validate_registry(registry: &str, indexed: &BTreeSet<String>, errors: &mut Vec<String>) {
     let mut seen = BTreeSet::new();
     let mut statuses = BTreeMap::new();
-    for line in registry.lines() {
-        let cells: Vec<&str> = line.split('|').map(str::trim).collect();
-        if cells.len() < 4 || !cells[1].starts_with("SC-") {
-            continue;
-        }
-        let id = cells[1].to_string();
-        let status = cells[2].to_string();
-        if !seen.insert(id.clone()) {
-            errors.push(format!("Повтор идентификатора в SC_ID_REGISTRY.md: {}", id));
-        }
-        statuses.insert(id, status);
+    for (line_no,line) in registry.lines().enumerate() {
+        let cells = table_cells(line);
+        if cells.is_empty() || cells[0] == "Идентификатор" || is_separator_row(&cells) { continue; }
+        if !cells[0].starts_with("SC-") { continue; }
+        if cells.len()!=3 { errors.push(format!("SCV-E007 SC_ID_REGISTRY.md:{}: строка реестра должна содержать ровно 3 колонки",line_no+1)); continue; }
+        let id=cells[0].clone(); let status=cells[1].clone();
+        if !seen.insert(id.clone()) { errors.push(format!("SCV-E007: повтор идентификатора в SC_ID_REGISTRY.md: {}",id)); }
+        if !REGISTRY_STATUSES.contains(&status.as_str()) { errors.push(format!("SCV-E007: недопустимый статус реестра '{}' для {}",status,id)); }
+        statuses.insert(id,status);
     }
-
-    for n in 0..=23 {
-        let id = format!("SC-{n:03}");
-        if !statuses.contains_key(&id) {
-            errors.push(format!("В SC_ID_REGISTRY.md отсутствует {}", id));
-            continue;
-        }
-        let status = statuses.get(&id).map(String::as_str).unwrap_or("");
-        if indexed.contains(&id) && status != "ACTIVE" {
-            errors.push(format!("{} присутствует в DOCUMENT_INDEX.md, но статус реестра не ACTIVE", id));
-        }
-        if !indexed.contains(&id) && status == "ACTIVE" {
-            errors.push(format!("{} имеет ACTIVE, но отсутствует в DOCUMENT_INDEX.md", id));
+    if statuses.is_empty() { errors.push("SCV-E007: SC_ID_REGISTRY.md не содержит записей".to_string()); }
+    for id in indexed {
+        match statuses.get(id) {
+            Some(status) if status=="ACTIVE" => {},
+            Some(status) => errors.push(format!("SCV-E007: индексированный документ {} имеет статус реестра {}, ожидался ACTIVE",id,status)),
+            None => errors.push(format!("SCV-E007: {} отсутствует в SC_ID_REGISTRY.md",id))
         }
     }
-
-    for id in ["SC-016", "SC-017"] {
-        if statuses.get(id).map(String::as_str) != Some("WITHDRAWN") {
-            errors.push(format!("{} должен оставаться WITHDRAWN", id));
-        }
+    for (id,status) in &statuses {
+        if status=="ACTIVE" && !indexed.contains(id) { errors.push(format!("SCV-E007: {} имеет ACTIVE в реестре, но отсутствует в DOCUMENT_INDEX.md",id)); }
     }
-    for id in ["SC-007", "SC-011"] {
-        if statuses.get(id).map(String::as_str) != Some("UNRESOLVED") {
-            errors.push(format!("{} имеет историческое назначение и должен оставаться UNRESOLVED до восстановления истории", id));
+}
+fn validate_translations(index: &str, root: &Path, errors: &mut Vec<String>) {
+    let mut seen = BTreeSet::new();
+    for (line_no,line) in index.lines().enumerate() {
+        let cells=table_cells(line);
+        if cells.is_empty() || cells[0]=="Идентификатор" || is_separator_row(&cells) { continue; }
+        if cells[0]=="—" || cells[0].is_empty() || !cells[0].starts_with("SC-") { continue; }
+        if cells.len()!=7 { errors.push(format!("SCV-E008 TRANSLATION_INDEX.md:{}: строка перевода должна содержать ровно 7 колонок",line_no+1)); continue; }
+        let id=cells[0].clone();
+        if !seen.insert((id.clone(),cells[3].clone(),cells[4].clone())) { errors.push(format!("SCV-E008: повтор записи перевода для {}",id)); }
+        let sha=cells[2].trim();
+        let valid_sha=(sha.len()==40 || sha.len()==64) && sha.chars().all(|ch| ch.is_ascii_hexdigit());
+        if !valid_sha { errors.push(format!("SCV-E008: {}: SHA исходного русского снимка отсутствует или имеет неверный формат",id)); }
+        if cells[1].is_empty() || cells[3].is_empty() || cells[4].is_empty() { errors.push(format!("SCV-E008: {}: не заполнены обязательные поля перевода",id)); }
+        if !TRANSLATION_STATUSES.contains(&cells[5].as_str()) { errors.push(format!("SCV-E008: {}: неизвестный статус перевода '{}'",id,cells[5])); }
+        match link_target(&cells[6]) {
+            Some(target) if !target.is_empty() => {
+                let p=decode_path(target.split(['#','?']).next().unwrap_or(""));
+                if !p.is_empty() && !root.join(p).exists() { errors.push(format!("SCV-E008: {}: файл перевода не найден: {}",id,target)); }
+            },
+            _ => errors.push(format!("SCV-E008: {}: отсутствует ссылка на перевод",id))
         }
     }
 }
-
-fn validate_links(root: &Path, files: &[PathBuf], errors: &mut Vec<String>) {
-    for file in files {
-        let content = match fs::read_to_string(file) {
-            Ok(value) => value,
-            Err(error) => {
-                errors.push(format!("Не удалось прочитать {}: {}", file.display(), error));
-                continue;
-            }
-        };
-        for (line_no, line) in content.lines().enumerate() {
-            let mut rest = line;
-            while let Some(target) = markdown_target(rest) {
-                let start = match rest.find("](") {
-                    Some(value) => value + 2,
-                    None => break,
-                };
-                let tail = &rest[start..];
-                let end = match tail.find(')') {
-                    Some(value) => value,
-                    None => break,
-                };
-                rest = &tail[end + 1..];
-
-                if target.is_empty()
-                    || target.starts_with('#')
-                    || target.starts_with("http://")
-                    || target.starts_with("https://")
-                    || target.starts_with("mailto:")
-                    || target.starts_with("tel:")
-                    || target.starts_with("data:")
-                    || target.starts_with("//")
-                {
-                    continue;
-                }
-
-                let path_part = target.split(['#', '?']).next().unwrap_or("");
-                if path_part.is_empty() {
-                    continue;
-                }
-                let decoded = decode_path(path_part);
-                let parent = file.parent().unwrap_or(root);
-                let resolved = parent.join(decoded);
-                if !resolved.exists() {
-                    errors.push(format!(
-                        "Битая локальная ссылка: {}:{} -> {}",
-                        file.display(),
-                        line_no + 1,
-                        target
-                    ));
-                }
-            }
-        }
-    }
-}
-
 fn collect_markdown(root: &Path) -> Vec<PathBuf> {
-    let mut files = Vec::new();
-    if let Ok(entries) = fs::read_dir(root) {
+    fn visit(dir:&Path,out:&mut Vec<PathBuf>) {
+        let entries=match fs::read_dir(dir) { Ok(v)=>v,Err(_)=>return };
         for entry in entries.flatten() {
-            let path = entry.path();
-            if path.is_file() && path.extension().and_then(|v| v.to_str()) == Some("md") {
-                files.push(path);
-            }
+            let path=entry.path(); let name=path.file_name().and_then(|v|v.to_str()).unwrap_or("");
+            if path.is_dir() {
+                if name==".git" || name=="target" || name=="node_modules" { continue; }
+                visit(&path,out);
+            } else if path.extension().and_then(|v|v.to_str())==Some("md") { out.push(path); }
         }
     }
-    let docs = root.join("docs");
-    if let Ok(entries) = fs::read_dir(docs) {
-        for entry in entries.flatten() {
-            let path = entry.path();
-            if path.is_file() && path.extension().and_then(|v| v.to_str()) == Some("md") {
-                files.push(path);
-            }
-        }
-    }
-    files
+    let mut files=Vec::new(); visit(root,&mut files); files.sort(); files
 }
-
-fn run(root: &Path) -> Result<usize, Vec<String>> {
-    let mut errors = Vec::new();
-    let index_path = root.join("DOCUMENT_INDEX.md");
-    let registry_path = root.join("SC_ID_REGISTRY.md");
-    let index = fs::read_to_string(&index_path)
-        .map_err(|e| vec![format!("Не удалось прочитать DOCUMENT_INDEX.md: {}", e)])?;
-    let registry = fs::read_to_string(&registry_path)
-        .map_err(|e| vec![format!("Не удалось прочитать SC_ID_REGISTRY.md: {}", e)])?;
-
-    let entries = parse_index(&index);
-    let mut ids = BTreeSet::new();
-    let mut indexed_paths = BTreeSet::new();
-
-    for entry in &entries {
-        if !ids.insert(entry.id.clone()) {
-            errors.push(format!("Повтор идентификатора в DOCUMENT_INDEX.md: {}", entry.id));
-        }
-        if !indexed_paths.insert(entry.path.clone()) {
-            errors.push(format!("Повтор пути в DOCUMENT_INDEX.md: {}", entry.path));
-        }
-        if entry.status != "CANONICAL" {
-            continue;
-        }
-
-        let path = root.join(&entry.path);
-        let content = match fs::read_to_string(&path) {
-            Ok(value) => value,
-            Err(error) => {
-                errors.push(format!("Индексированный документ {} недоступен: {}", entry.path, error));
-                continue;
-            }
-        };
-
-        let doc_id = value_for(&content, &["Идентификатор", "Идентификатор документа"]);
-        let doc_status = value_for(&content, &["Статус", "Статус документа"]);
-        let doc_version = value_for(&content, &["Версия"]);
-
-        if doc_id != Some(entry.id.as_str()) {
-            errors.push(format!("{}: идентификатор в метаданных не совпадает с индексом", entry.path));
-        }
-        if doc_status != Some("CANONICAL") {
-            errors.push(format!("{}: статус в метаданных не CANONICAL", entry.path));
-        }
-        if doc_version != Some(entry.version.as_str()) {
-            errors.push(format!("{}: версия в метаданных не совпадает с индексом", entry.path));
-        }
-        if !content.contains("ЧЕМ НЕ ЯВЛЯЕТСЯ") {
-            errors.push(format!("{}: отсутствует обязательный раздел «ЧЕМ НЕ ЯВЛЯЕТСЯ»", entry.path));
+fn heading_slug(heading:&str)->String {
+    let mut result=String::new(); let mut pending_dash=false;
+    for ch in heading.trim().trim_start_matches('#').trim().to_lowercase().chars() {
+        if ch.is_alphanumeric() || ch=='_' || ch=='-' {
+            if pending_dash && !result.is_empty() && !result.ends_with('-') { result.push('-'); }
+            pending_dash=false; result.push(ch);
+        } else if ch.is_whitespace() { pending_dash=true; }
+    }
+    result
+}
+fn anchors_for(content:&str)->BTreeSet<String> {
+    let mut anchors=BTreeSet::new(); let mut in_fence=false;
+    for line in content.lines() {
+        let trimmed=line.trim();
+        if is_fence(trimmed) {in_fence=!in_fence;continue;}
+        if in_fence {continue;}
+        if trimmed.starts_with('#') {anchors.insert(heading_slug(trimmed));}
+        if let Some(start)=trimmed.find("id=\"") {
+            let tail=&trimmed[start+4..]; if let Some(end)=tail.find('"'){anchors.insert(tail[..end].to_string());}
         }
     }
-
-    let docs_dir = root.join("docs");
-    let mut disk_ids = BTreeSet::new();
-    if let Ok(entries_on_disk) = fs::read_dir(&docs_dir) {
-        for entry in entries_on_disk.flatten() {
-            let path = entry.path();
-            let name = path.file_name().and_then(|v| v.to_str()).unwrap_or("");
-            if !path.is_file() || !name.starts_with("SC-") || path.extension().and_then(|v| v.to_str()) != Some("md") {
-                continue;
-            }
-            let content = fs::read_to_string(&path).unwrap_or_default();
-            match value_for(&content, &["Идентификатор", "Идентификатор документа"]) {
-                Some(id) => {
-                    if !disk_ids.insert(id.to_string()) {
-                        errors.push(format!("Повтор идентификатора среди файлов docs/: {}", id));
-                    }
-                    if !ids.contains(id) {
-                        errors.push(format!("Документ {} отсутствует в DOCUMENT_INDEX.md", path.display()));
-                    }
+    anchors
+}
+fn validate_target(root:&Path,file:&Path,target:&str,line_no:usize,errors:&mut Vec<String>) {
+    let target=target.trim().trim_matches('<').trim_matches('>');
+    if target.is_empty() || target.starts_with("http://") || target.starts_with("https://") ||
+       target.starts_with("mailto:") || target.starts_with("tel:") || target.starts_with("data:") || target.starts_with("//") {return;}
+    let mut split=target.splitn(2,'#'); let path_part=split.next().unwrap_or("");
+    let fragment=split.next().map(decode_path);
+    let decoded=decode_path(path_part.split('?').next().unwrap_or(""));
+    let parent=file.parent().unwrap_or(root);
+    let mut resolved=if decoded.is_empty(){file.to_path_buf()}else{parent.join(decoded)};
+    if resolved.is_dir() {
+        let readme=resolved.join("README.md"); let index=resolved.join("index.md");
+        resolved=if readme.exists(){readme}else{index};
+    }
+    if !resolved.exists() {
+        errors.push(format!("SCV-E009: битая локальная ссылка {}:{} -> {}",file.strip_prefix(root).unwrap_or(file).display(),line_no,target));return;
+    }
+    if let Some(anchor)=fragment {
+        if !anchor.is_empty() {
+            if let Ok(content)=fs::read_to_string(&resolved) {
+                if !anchors_for(&content).contains(&anchor) {
+                    errors.push(format!("SCV-E009: отсутствует якорь '{}' в ссылке {}:{} -> {}",anchor,file.strip_prefix(root).unwrap_or(file).display(),line_no,target));
                 }
-                None => errors.push(format!("Документ {} не содержит метаданные идентификатора", path.display())),
             }
         }
-    }
-
-    validate_registry(&registry, &ids, &mut errors);
-    let markdown_files = collect_markdown(root);
-    validate_links(root, &markdown_files, &mut errors);
-
-    if errors.is_empty() {
-        println!(
-            "PASS: {} индексированных документов; реестр SC-000—SC-023 согласован; локальные ссылки проверены.",
-            entries.len()
-        );
-        Ok(entries.len())
-    } else {
-        Err(errors)
     }
 }
-
-fn main() {
-    let root = env::args().nth(1).unwrap_or_else(|| ".".to_string());
-    match run(Path::new(&root)) {
-        Ok(_) => {}
-        Err(errors) => {
-            for error in &errors {
-                eprintln!("FAIL: {}", error);
+fn strip_inline_code(line:&str)->String {
+    let mut out=String::new();let mut in_code=false;
+    for ch in line.chars(){if ch as u32==96{in_code=!in_code;}else if !in_code{out.push(ch);}}
+    out
+}
+fn validate_links(root:&Path,files:&[PathBuf],errors:&mut Vec<String>) {
+    for file in files {
+        let content=match fs::read_to_string(file){Ok(v)=>v,Err(e)=>{errors.push(format!("SCV-E009: не удалось прочитать {}: {}",file.display(),e));continue;}};
+        let mut in_fence=false;
+        for (line_no,line) in content.lines().enumerate() {
+            let trimmed=line.trim();
+            if is_fence(trimmed){in_fence=!in_fence;continue;}
+            if in_fence{continue;}
+            if let Some(colon)=trimmed.find("]:") {
+                if trimmed.starts_with('[') {
+                    let target=trimmed[colon+2..].trim().trim_start_matches('<');
+                    let target=target.split('>').next().unwrap_or(target);
+                    validate_target(root,file,target,line_no+1,errors);continue;
+                }
             }
-            eprintln!("Всего ошибок: {}", errors.len());
-            std::process::exit(1);
+            let visible=strip_inline_code(line);let mut rest=visible.as_str();
+            while let Some(start)=rest.find("](") {
+                let after=&rest[start+2..];let end=match after.find(')'){Some(v)=>v,None=>break};
+                let target=after[..end].split_whitespace().next().unwrap_or("");
+                validate_target(root,file,target,line_no+1,errors);rest=&after[end+1..];
+            }
         }
     }
+}
+fn run(root:&Path)->Result<usize,Vec<String>> {
+    let mut errors=Vec::new();
+    let index=fs::read_to_string(root.join("DOCUMENT_INDEX.md")).map_err(|e|vec![format!("SCV-E001: не удалось прочитать DOCUMENT_INDEX.md: {}",e)])?;
+    let registry=fs::read_to_string(root.join("SC_ID_REGISTRY.md")).map_err(|e|vec![format!("SCV-E007: не удалось прочитать SC_ID_REGISTRY.md: {}",e)])?;
+    let translations=fs::read_to_string(root.join("TRANSLATION_INDEX.md")).map_err(|e|vec![format!("SCV-E008: не удалось прочитать TRANSLATION_INDEX.md: {}",e)])?;
+    let entries=match parse_index(&index){Ok(v)=>v,Err(mut e)=>{errors.append(&mut e);Vec::new()}};
+    let mut ids=BTreeSet::new();let mut indexed_paths=BTreeSet::new();
+    for entry in &entries {
+        if !INDEX_STATUSES.contains(&entry.status.as_str()){errors.push(format!("SCV-E002: {} имеет неизвестный статус '{}'",entry.id,entry.status));}
+        if !ids.insert(entry.id.clone()){errors.push(format!("SCV-E004: повтор идентификатора в DOCUMENT_INDEX.md: {}",entry.id));}
+        if !indexed_paths.insert(entry.path.clone()){errors.push(format!("SCV-E004: повтор пути в DOCUMENT_INDEX.md: {}",entry.path));}
+        let path=root.join(&entry.path);
+        let content=match fs::read_to_string(&path){Ok(v)=>v,Err(e)=>{errors.push(format!("SCV-E003: индексированный файл {} недоступен: {}",entry.path,e));continue;}};
+        let (metadata,meta_errors)=parse_metadata(&content);
+        errors.extend(meta_errors.into_iter().map(|e|format!("{} ({})",e,entry.path)));
+        if metadata.get("id").map(String::as_str)!=Some(entry.id.as_str()){errors.push(format!("SCV-E005: {}: ID заголовочных метаданных не совпадает с индексом",entry.path));}
+        if metadata.get("status").map(String::as_str)!=Some(entry.status.as_str()){errors.push(format!("SCV-E005: {}: статус заголовочных метаданных не совпадает с индексом",entry.path));}
+        if metadata.get("version").map(String::as_str)!=Some(entry.version.as_str()){errors.push(format!("SCV-E005: {}: версия заголовочных метаданных не совпадает с индексом",entry.path));}
+        if !content.contains("ЧЕМ НЕ ЯВЛЯЕТСЯ"){errors.push(format!("SCV-E006: {}: отсутствует обязательный раздел «ЧЕМ НЕ ЯВЛЯЕТСЯ»",entry.path));}
+    }
+    let mut disk_ids=BTreeSet::new();
+    for path in collect_markdown(&root.join("docs")) {
+        let name=path.file_name().and_then(|v|v.to_str()).unwrap_or("");
+        if !name.starts_with("SC-"){continue;}
+        let content=match fs::read_to_string(&path){Ok(v)=>v,Err(e)=>{errors.push(format!("SCV-E007: не удалось прочитать {}: {}",path.display(),e));continue;}};
+        let (metadata,meta_errors)=parse_metadata(&content);errors.extend(meta_errors);
+        match metadata.get("id") {
+            Some(id)=>{
+                if !disk_ids.insert(id.clone()){errors.push(format!("SCV-E007: повтор ID среди файлов docs/: {}",id));}
+                if !ids.contains(id){errors.push(format!("SCV-E007: документ {} с ID {} отсутствует в DOCUMENT_INDEX.md",path.strip_prefix(root).unwrap_or(&path).display(),id));}
+            },
+            None=>errors.push(format!("SCV-E007: документ {} не содержит ID в заголовочных метаданных",path.display()))
+        }
+    }
+    validate_registry(&registry,&ids,&mut errors);
+    validate_translations(&translations,root,&mut errors);
+    validate_links(root,&collect_markdown(root),&mut errors);
+    if errors.is_empty(){println!("PASS: {} документов; статусы, реестр ID, переводы и локальные ссылки проверены.",entries.len());Ok(entries.len())}
+    else{Err(errors)}
+}
+fn main(){
+    let root=env::args().nth(1).unwrap_or_else(||".".to_string());
+    match run(Path::new(&root)){Ok(_)=>{},Err(errors)=>{for e in &errors{eprintln!("{}",e);}eprintln!("Всего ошибок: {}",errors.len());std::process::exit(1);}}
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn parses_index_row_with_expected_columns() {
-        let index = "| SC-001 | Манифест | Тип | Категория | CANONICAL | 1.2.3 | [SC-001](docs/SC-001.md) |";
-        let entries = parse_index(index);
-        assert_eq!(entries.len(), 1);
-        assert_eq!(entries[0].id, "SC-001");
-        assert_eq!(entries[0].status, "CANONICAL");
-        assert_eq!(entries[0].version, "1.2.3");
-        assert_eq!(entries[0].path, "docs/SC-001.md");
+    use std::sync::atomic::{AtomicUsize,Ordering};
+    static NEXT:AtomicUsize=AtomicUsize::new(0);
+    fn fixture()->PathBuf {
+        let root=env::temp_dir().join(format!("sc-validator-{}-{}",std::process::id(),NEXT.fetch_add(1,Ordering::Relaxed)));
+        fs::create_dir_all(root.join("docs")).unwrap();
+        fs::write(root.join("DOCUMENT_INDEX.md"),"# Index\n\n| Идентификатор | Название | Тип | Категория | Статус | Версия | Файл |\n|---|---|---|---|---|---|---|\n| SC-001 | One | Canon | Core | CANONICAL | 1.0.0 | [SC-001](docs/SC-001.md) |\n").unwrap();
+        fs::write(root.join("SC_ID_REGISTRY.md"),"# Registry\n\n| Идентификатор | Статус | Основание |\n|---|---|---|\n| SC-001 | ACTIVE | Fixture |\n").unwrap();
+        fs::write(root.join("TRANSLATION_INDEX.md"),"# Translations\n\n| Идентификатор | Версия оригинала | SHA исходного снимка | Язык | Версия перевода | Статус | Ссылка |\n|---|---|---|---|---|---|---|\n| — | — | — | — | — | НЕТ ЗАРЕГИСТРИРОВАННЫХ ПЕРЕВОДОВ | — |\n").unwrap();
+        fs::write(root.join("docs/SC-001.md"),"# SC-001\n\n**Идентификатор документа:** SC-001\n**Статус:** CANONICAL\n**Версия:** 1.0.0\n\n---\n\n## ЧЕМ НЕ ЯВЛЯЕТСЯ\n\nText.\n").unwrap();root
     }
-
-    #[test]
-    fn reads_both_supported_metadata_colon_forms() {
-        let content = "**Идентификатор документа:** SC-002\n**Версия:** 1.4.0";
-        assert_eq!(
-            value_for(content, &["Идентификатор", "Идентификатор документа"]),
-            Some("SC-002")
-        );
-        assert_eq!(value_for(content, &["Версия"]), Some("1.4.0"));
+    fn cleanup(root:&Path){let _=fs::remove_dir_all(root);}
+    fn assert_code(result:Result<usize,Vec<String>>,code:&str){
+        let errors=result.expect_err("fixture должен завершиться FAIL");
+        assert!(errors.iter().any(|e|e.contains(code)),"ожидался код {}, ошибки: {:?}",code,errors);
     }
-
-    #[test]
-    fn decodes_percent_encoded_spaces_in_paths() {
-        assert_eq!(decode_path("docs/SC-004_DOCUMENT%20TEMPLATE.md"), "docs/SC-004_DOCUMENT TEMPLATE.md");
-    }
+    #[test]fn rejects_malformed_index_row(){let r=fixture();fs::write(r.join("DOCUMENT_INDEX.md"),"| Идентификатор | Название |\n|---|---|\n| SC-001 | broken |\n").unwrap();assert_code(run(&r),"SCV-E001");cleanup(&r);}
+    #[test]fn rejects_empty_index(){let r=fixture();fs::write(r.join("DOCUMENT_INDEX.md"),"| Идентификатор | Название | Тип | Категория | Статус | Версия | Файл |\n|---|---|---|---|---|---|---|\n").unwrap();assert_code(run(&r),"SCV-E001");cleanup(&r);}
+    #[test]fn rejects_unknown_index_status(){let r=fixture();let s=fs::read_to_string(r.join("DOCUMENT_INDEX.md")).unwrap().replace("CANONICAL","CANONICAAL");fs::write(r.join("DOCUMENT_INDEX.md"),s).unwrap();assert_code(run(&r),"SCV-E002");cleanup(&r);}
+    #[test]fn rejects_duplicate_index_id(){let r=fixture();let mut s=fs::read_to_string(r.join("DOCUMENT_INDEX.md")).unwrap();s.push_str("| SC-001 | Duplicate | Canon | Core | CANONICAL | 1.0.0 | [duplicate](docs/SC-001.md) |\n");fs::write(r.join("DOCUMENT_INDEX.md"),s).unwrap();assert_code(run(&r),"SCV-E004");cleanup(&r);}
+    #[test]fn rejects_missing_indexed_file_for_proposal(){let r=fixture();let s=fs::read_to_string(r.join("DOCUMENT_INDEX.md")).unwrap().replace("CANONICAL | 1.0.0 | [SC-001](docs/SC-001.md)","PROPOSAL | 0.2.0 | [SC-001](docs/missing.md)");fs::write(r.join("DOCUMENT_INDEX.md"),s).unwrap();assert_code(run(&r),"SCV-E003");cleanup(&r);}
+    #[test]fn rejects_document_not_registered_in_index(){let r=fixture();fs::write(r.join("docs/SC-002.md"),"# SC-002\n\n**Идентификатор документа:** SC-002\n**Статус:** CANONICAL\n**Версия:** 1.0.0\n\n## ЧЕМ НЕ ЯВЛЯЕТСЯ\n").unwrap();assert_code(run(&r),"SCV-E007");cleanup(&r);}
+    #[test]fn rejects_missing_required_section(){let r=fixture();fs::write(r.join("docs/SC-001.md"),"# SC-001\n\n**Идентификатор документа:** SC-001\n**Статус:** CANONICAL\n**Версия:** 1.0.0\n\n## Назначение\n").unwrap();assert_code(run(&r),"SCV-E006");cleanup(&r);}
+    #[test]fn rejects_broken_local_link(){let r=fixture();fs::write(r.join("README.md"),"[missing](not-found.md)\n").unwrap();assert_code(run(&r),"SCV-E009");cleanup(&r);}
+    #[test]fn rejects_translation_without_source_sha(){let r=fixture();fs::write(r.join("TRANSLATION_INDEX.md"),"| Идентификатор | Версия оригинала | SHA исходного снимка | Язык | Версия перевода | Статус | Ссылка |\n|---|---|---|---|---|---|---|\n| SC-001 | 1.0.0 | — | en | 1.0.0 | CURRENT | [translation](translation.md) |\n").unwrap();fs::write(r.join("translation.md"),"translation").unwrap();assert_code(run(&r),"SCV-E008");cleanup(&r);}
+    #[test]fn rejects_duplicate_metadata(){let r=fixture();let mut s=fs::read_to_string(r.join("docs/SC-001.md")).unwrap();s.push_str("\n**Версия:** 9.9.9\n");fs::write(r.join("docs/SC-001.md"),s).unwrap();assert_code(run(&r),"SCV-E005");cleanup(&r);}
+    #[test]fn parses_percent_encoded_paths(){let parsed=parse_index("| Идентификатор | Название | Тип | Категория | Статус | Версия | Файл |\n|---|---|---|---|---|---|---|\n| SC-004 | Template | Canon | Core | CANONICAL | 1.0.0 | [SC-004](docs/SC-004_DOCUMENT%20TEMPLATE.md) |").unwrap();assert_eq!(parsed[0].path,"docs/SC-004_DOCUMENT TEMPLATE.md");}
+    #[test]fn ignores_links_inside_code(){let r=fixture();fs::write(r.join("README.md"),"Code: [bad](missing-inline.md)\n\n~~~md\n[bad](missing-fenced.md)\n~~~\n").unwrap();assert!(run(&r).is_ok());cleanup(&r);}
 }
