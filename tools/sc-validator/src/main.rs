@@ -296,3 +296,34 @@ fn main() {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parses_index_row_with_expected_columns() {
+        let index = "| SC-001 | Манифест | Тип | Категория | CANONICAL | 1.2.3 | [SC-001](docs/SC-001.md) |";
+        let entries = parse_index(index);
+        assert_eq!(entries.len(), 1);
+        assert_eq!(entries[0].id, "SC-001");
+        assert_eq!(entries[0].status, "CANONICAL");
+        assert_eq!(entries[0].version, "1.2.3");
+        assert_eq!(entries[0].path, "docs/SC-001.md");
+    }
+
+    #[test]
+    fn reads_both_supported_metadata_colon_forms() {
+        let content = "**Идентификатор документа:** SC-002\n**Версия:** 1.4.0";
+        assert_eq!(
+            value_for(content, &["Идентификатор", "Идентификатор документа"]),
+            Some("SC-002")
+        );
+        assert_eq!(value_for(content, &["Версия"]), Some("1.4.0"));
+    }
+
+    #[test]
+    fn decodes_percent_encoded_spaces_in_paths() {
+        assert_eq!(decode_path("docs/SC-004_DOCUMENT%20TEMPLATE.md"), "docs/SC-004_DOCUMENT TEMPLATE.md");
+    }
+}
