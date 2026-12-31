@@ -43,7 +43,6 @@ system-canon/
 ├── DOCUMENT_INDEX.md     # Официальный индекс документов
 ├── ROADMAP.md            # Дорожная карта развития
 ├── CHANGELOG.md          # История изменений
-├── .gitlab-ci.yml        # Конфигурация GitLab CI
 ├── .gitignore
 └── LICENSE
 ~~~

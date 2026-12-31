@@ -10,7 +10,7 @@
 **Область действия:** назначение, мотивация, миссия, видение и обязательства проекта System Canon  
 **Нормативная основа:** SC-002 — Конституция System Canon  
 **Издатель:** Dextr Group  
-**Источник публикации:** https://gitlab.com/dextr-group/system-canon
+**Источник публикации:** https://github.com/NECCORE/system-canon
 
 ---
 

@@ -12,7 +12,7 @@
 **Нормативное место хранения:** основная ветка `main`  
 **Нормативная основа:** SC-002, SC-004, SC-016  
 **Издатель:** Dextr Group  
-**Источник публикации:** https://gitlab.com/dextr-group/system-canon
+**Источник публикации:** https://github.com/NECCORE/system-canon
 **Связанные документы:** SC-002, SC-004, SC-016
 
 ---

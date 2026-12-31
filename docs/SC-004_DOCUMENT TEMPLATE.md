@@ -10,7 +10,7 @@
 **Область действия:** структура и обязательные метаданные всех канонических документов System Canon  
 **Нормативная основа:** SC-002, SC-003, SC-005  
 **Издатель:** Dextr Group  
-**Источник публикации:** https://gitlab.com/dextr-group/system-canon
+**Источник публикации:** https://github.com/NECCORE/system-canon
 
 ---
 

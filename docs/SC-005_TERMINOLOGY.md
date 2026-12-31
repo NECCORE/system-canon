@@ -10,7 +10,7 @@
 **Область действия:** языковые, терминологические и нормативные формулировки во всех материалах System Canon  
 **Нормативная основа:** SC-002, SC-003  
 **Издатель:** Dextr Group  
-**Источник публикации:** https://gitlab.com/dextr-group/system-canon
+**Источник публикации:** https://github.com/NECCORE/system-canon
 
 ---
 
