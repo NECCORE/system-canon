@@ -16,12 +16,32 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
 
-      - name: Install stable Rust
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          components: clippy
+      - name: Install pinned Rust toolchain
+        run: |
+          rustup toolchain install 1.86.0 --profile minimal --component clippy
+          rustup default 1.86.0
+
+      - name: Install pinned Licensee detector
+        run: |
+          ruby --version
+          ruby -e 'abort("Expected Ruby 3.3.8, got #{RUBY_VERSION}") unless RUBY_VERSION == "3.3.8"'
+          gem install licensee --version 10.1.0 --no-document
+          GEM_BIN="$(ruby -e 'puts Gem.user_dir')/bin"
+          echo "$GEM_BIN" >> "$GITHUB_PATH"
+          export PATH="$GEM_BIN:$PATH"
+
+      - name: Detect license on the pull-request checkout
+        run: |
+          licensee detect --json --confidence=100 > licensee-result.json
+          ruby -rjson -e '
+            result = JSON.parse(File.read("licensee-result.json"))
+            matches = result.fetch("matched_files", [])
+            detected = matches.map { |item| item["matched_license"] }.compact
+            abort("FAIL: CC-BY-4.0 не распознана с уверенностью 100%. Получено: #{detected.inspect}") unless detected.include?("CC-BY-4.0")
+            puts("PASS: Licensee распознал CC-BY-4.0 в checkout текущей ветки.")
+          '
 
       - name: Run validator unit tests
         working-directory: tools/sc-validator
