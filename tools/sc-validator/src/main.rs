@@ -99,7 +99,7 @@ fn validate_registry(registry: &str, indexed: &BTreeSet<String>, errors: &mut Ve
         let cells = table_cells(line);
         if cells.is_empty() || cells[0] == "Идентификатор" || is_separator_row(&cells) { continue; }
         if !cells[0].starts_with("SC-") { continue; }
-        if cells.len()!=3 { errors.push(format!("SCV-E007 SC_ID_REGISTRY.md:{}: строка реестра должна содержать ровно 3 колонки",line_no+1)); continue; }
+        if cells.len()!=6 { errors.push(format!("SCV-E007 SC_ID_REGISTRY.md:{}: строка реестра должна содержать ровно 6 колонок",line_no+1)); continue; }
         let id=cells[0].clone(); let status=cells[1].clone();
         if !seen.insert(id.clone()) { errors.push(format!("SCV-E007: повтор идентификатора в SC_ID_REGISTRY.md: {}",id)); }
         if !REGISTRY_STATUSES.contains(&status.as_str()) { errors.push(format!("SCV-E007: недопустимый статус реестра '{}' для {}",status,id)); }
@@ -285,7 +285,7 @@ mod tests {
         let root=env::temp_dir().join(format!("sc-validator-{}-{}",std::process::id(),NEXT.fetch_add(1,Ordering::Relaxed)));
         fs::create_dir_all(root.join("docs")).unwrap();
         fs::write(root.join("DOCUMENT_INDEX.md"),"# Index\n\n| Идентификатор | Название | Тип | Категория | Статус | Версия | Файл |\n|---|---|---|---|---|---|---|\n| SC-001 | One | Canon | Core | CANONICAL | 1.0.0 | [SC-001](docs/SC-001.md) |\n").unwrap();
-        fs::write(root.join("SC_ID_REGISTRY.md"),"# Registry\n\n| Идентификатор | Статус | Основание |\n|---|---|---|\n| SC-001 | ACTIVE | Fixture |\n").unwrap();
+        fs::write(root.join("SC_ID_REGISTRY.md"),"# Registry\n\n| Идентификатор | Статус | Основание | Дата обнаружения | Источник | Условие закрытия |\n|---|---|---|---|---|---|\n| SC-001 | ACTIVE | Fixture | — | — | — |\n").unwrap();
         fs::write(root.join("TRANSLATION_INDEX.md"),"# Translations\n\n| Идентификатор | Версия оригинала | SHA исходного снимка | Язык | Версия перевода | Статус | Ссылка |\n|---|---|---|---|---|---|---|\n| — | — | — | — | — | НЕТ ЗАРЕГИСТРИРОВАННЫХ ПЕРЕВОДОВ | — |\n").unwrap();
         fs::write(root.join("docs/SC-001.md"),"# SC-001\n\n**Идентификатор документа:** SC-001\n**Статус:** CANONICAL\n**Версия:** 1.0.0\n\n---\n\n## ЧЕМ НЕ ЯВЛЯЕТСЯ\n\nText.\n").unwrap();root
     }
