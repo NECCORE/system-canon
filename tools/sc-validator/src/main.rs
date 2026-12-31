@@ -22,7 +22,7 @@ fn table_cells(line: &str) -> Vec<String> {
     trimmed.trim_start_matches('|').trim_end_matches('|').split('|').map(|v| v.trim().to_string()).collect()
 }
 fn is_separator_row(cells: &[String]) -> bool {
-    !cells.is_empty() && cells.iter().all(|v| v.replace([' :', '-'], "").trim().is_empty())
+    !cells.is_empty() && cells.iter().all(|v| v.replace([':', '-'], "").trim().is_empty())
 }
 fn link_target(cell: &str) -> Option<String> {
     let start = cell.find("](")? + 2;
