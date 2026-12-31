@@ -257,6 +257,7 @@ fn run(root: &Path) -> Result<usize, Vec<String>> {
     }
 
     let docs_dir = root.join("docs");
+    let mut disk_ids = BTreeSet::new();
     if let Ok(entries_on_disk) = fs::read_dir(&docs_dir) {
         for entry in entries_on_disk.flatten() {
             let path = entry.path();
@@ -265,10 +266,16 @@ fn run(root: &Path) -> Result<usize, Vec<String>> {
                 continue;
             }
             let content = fs::read_to_string(&path).unwrap_or_default();
-            if let Some(id) = value_for(&content, &["Идентификатор", "Идентификатор документа"]) {
-                if !ids.contains(id) {
-                    errors.push(format!("Документ {} отсутствует в DOCUMENT_INDEX.md", path.display()));
+            match value_for(&content, &["Идентификатор", "Идентификатор документа"]) {
+                Some(id) => {
+                    if !disk_ids.insert(id.to_string()) {
+                        errors.push(format!("Повтор идентификатора среди файлов docs/: {}", id));
+                    }
+                    if !ids.contains(id) {
+                        errors.push(format!("Документ {} отсутствует в DOCUMENT_INDEX.md", path.display()));
+                    }
                 }
+                None => errors.push(format!("Документ {} не содержит метаданные идентификатора", path.display())),
             }
         }
     }
