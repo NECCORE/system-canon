@@ -121,6 +121,11 @@ fn validate_registry(registry: &str, indexed: &BTreeSet<String>, errors: &mut Ve
             errors.push(format!("{} должен оставаться WITHDRAWN", id));
         }
     }
+    for id in ["SC-007", "SC-011"] {
+        if statuses.get(id).map(String::as_str) != Some("UNRESOLVED") {
+            errors.push(format!("{} имеет историческое назначение и должен оставаться UNRESOLVED до восстановления истории", id));
+        }
+    }
 }
 
 fn validate_links(root: &Path, files: &[PathBuf], errors: &mut Vec<String>) {
