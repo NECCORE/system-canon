@@ -14,8 +14,13 @@ struct IndexEntry {
 fn value_for<'a>(content: &'a str, keys: &[&str]) -> Option<&'a str> {
     for line in content.lines() {
         for key in keys {
-            let prefix = format!("**{}**:", key);
-            if let Some(value) = line.trim().strip_prefix(&prefix) {
+            let trimmed = line.trim();
+            let outside = format!("**{}**:", key);
+            let inside = format!("**{}:**", key);
+            if let Some(value) = trimmed.strip_prefix(&outside) {
+                return Some(value.trim());
+            }
+            if let Some(value) = trimmed.strip_prefix(&inside) {
                 return Some(value.trim());
             }
         }
@@ -59,7 +64,7 @@ fn parse_index(index: &str) -> Vec<IndexEntry> {
     let mut entries = Vec::new();
     for line in index.lines() {
         let cells: Vec<&str> = line.split('|').map(str::trim).collect();
-        if cells.len() < 7 || !cells[1].starts_with("SC-") {
+        if cells.len() < 8 || !cells[1].starts_with("SC-") {
             continue;
         }
         let id = cells[1].to_string();
