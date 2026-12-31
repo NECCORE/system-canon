@@ -27,6 +27,9 @@ jobs:
         run: |
           ruby --version
           gem install licensee --version 10.1.0 --no-document
+          GEM_BIN="$(ruby -e 'puts Gem.user_dir')/bin"
+          echo "$GEM_BIN" >> "$GITHUB_PATH"
+          export PATH="$GEM_BIN:$PATH"
 
       - name: Detect license on the pull-request checkout
         run: |
