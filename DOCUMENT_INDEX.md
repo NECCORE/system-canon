@@ -43,7 +43,7 @@
 | SC-020 | Канон инженерной работы интеллектуального агента | Нормативный инженерный канон | Архитектура и инженерия | CANONICAL | 0.3.0 | [SC-020](docs/SC-020_AGENT_ENGINEERING_WORK_CANON_RU.md) |
 | SC-021 | Канон интеграционного профиля проекта для интеллектуального агента | Нормативный инженерный канон | Архитектура и инженерия | CANONICAL | 0.3.0 | [SC-021](docs/SC-021_PROJECT_AGENT_INTEGRATION_PROFILE_CANON_RU.md) |
 | SC-022 | Канон системы операционных маяков и контрольных точек | Нормативный инженерный канон | Архитектура и инженерия | CANONICAL | 0.1.1 | [SC-022](docs/SC-022_OPERATIONAL_BEACON_AND_CHECKPOINTS_CANON_RU.md) |
-| SC-023 | Канон эволюции и обратной связи System Canon | Нормативный инженерный канон | Архитектура и инженерия | CANONICAL | 0.1.0 | [SC-023](docs/SC-023_SYSTEM_CANON_EVOLUTION_AND_FEEDBACK_RU.md) |
+| SC-023 | Канон эволюции и обратной связи System Canon | Нормативный инженерный канон | Архитектура и инженерия | CANONICAL | 0.2.0 | [SC-023](docs/SC-023_SYSTEM_CANON_EVOLUTION_AND_FEEDBACK_RU.md) |
 
 ## 6. Справочные материалы
 
