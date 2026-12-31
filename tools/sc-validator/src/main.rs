@@ -49,23 +49,54 @@ fn decode_path(input: &str) -> String {
 fn parse_index(index: &str) -> Result<Vec<IndexEntry>, Vec<String>> {
     let mut entries = Vec::new();
     let mut errors = Vec::new();
+    let mut in_table = false;
+    let mut found_table = false;
+
     for (line_no, line) in index.lines().enumerate() {
+        let trimmed = line.trim();
         let cells = table_cells(line);
-        if cells.is_empty() || cells[0] == "Идентификатор" || is_separator_row(&cells) { continue; }
-        if !cells[0].starts_with("SC-") { continue; }
+
+        if cells.len() >= 2 && cells[0] == "Идентификатор" && cells[1] == "Название" {
+            in_table = true;
+            found_table = true;
+            continue;
+        }
+        if !in_table { continue; }
+        if trimmed.is_empty() { in_table = false; continue; }
+        if !trimmed.starts_with('|') { in_table = false; continue; }
+        if is_separator_row(&cells) { continue; }
+
         if cells.len() != 7 {
-            errors.push(format!("SCV-E001 DOCUMENT_INDEX.md:{}: строка SC- должна содержать ровно 7 колонок, найдено {}", line_no+1, cells.len()));
+            errors.push(format!("SCV-E001 DOCUMENT_INDEX.md:{}: строка индекса должна содержать ровно 7 колонок, найдено {}", line_no + 1, cells.len()));
+            continue;
+        }
+        if !cells[0].starts_with("SC-") {
+            errors.push(format!("SCV-E001 DOCUMENT_INDEX.md:{}: строка таблицы не содержит корректный SC-ID", line_no + 1));
             continue;
         }
         let target = match link_target(&cells[6]) {
-            Some(v) if !v.is_empty() => v,
-            _ => { errors.push(format!("SCV-E001 DOCUMENT_INDEX.md:{}: отсутствует корректная ссылка на файл", line_no+1)); continue; }
+            Some(value) if !value.is_empty() => value,
+            _ => {
+                errors.push(format!("SCV-E001 DOCUMENT_INDEX.md:{}: отсутствует корректная ссылка на файл", line_no + 1));
+                continue;
+            }
         };
-        let path = target.split(['#','?']).next().unwrap_or("").to_string();
-        if path.is_empty() { errors.push(format!("SCV-E001 DOCUMENT_INDEX.md:{}: путь документа пуст", line_no+1)); continue; }
-        entries.push(IndexEntry { id: cells[0].clone(), status: cells[4].clone(), version: cells[5].clone(), path: decode_path(&path) });
+        let path = target.split(['#', '?']).next().unwrap_or("").to_string();
+        if path.is_empty() {
+            errors.push(format!("SCV-E001 DOCUMENT_INDEX.md:{}: путь документа пуст", line_no + 1));
+            continue;
+        }
+        entries.push(IndexEntry {
+            id: cells[0].clone(),
+            status: cells[4].clone(),
+            version: cells[5].clone(),
+            path: decode_path(&path),
+        });
     }
-    if entries.is_empty() { errors.push("SCV-E001 DOCUMENT_INDEX.md: индекс не содержит ни одной записи SC-*".to_string()); }
+
+    if !found_table || entries.is_empty() {
+        errors.push("SCV-E001 DOCUMENT_INDEX.md: таблица индекса отсутствует или не содержит ни одной записи SC-*".to_string());
+    }
     if errors.is_empty() { Ok(entries) } else { Err(errors) }
 }
 fn parse_metadata(content: &str) -> (BTreeMap<String,String>, Vec<String>) {
@@ -95,49 +126,109 @@ fn parse_metadata(content: &str) -> (BTreeMap<String,String>, Vec<String>) {
 fn validate_registry(registry: &str, indexed: &BTreeSet<String>, errors: &mut Vec<String>) {
     let mut seen = BTreeSet::new();
     let mut statuses = BTreeMap::new();
-    for (line_no,line) in registry.lines().enumerate() {
+    let mut in_table = false;
+    let mut found_table = false;
+
+    for (line_no, line) in registry.lines().enumerate() {
+        let trimmed = line.trim();
         let cells = table_cells(line);
-        if cells.is_empty() || cells[0] == "Идентификатор" || is_separator_row(&cells) { continue; }
-        if !cells[0].starts_with("SC-") { continue; }
-        if cells.len()!=6 { errors.push(format!("SCV-E007 SC_ID_REGISTRY.md:{}: строка реестра должна содержать ровно 6 колонок",line_no+1)); continue; }
-        let id=cells[0].clone(); let status=cells[1].clone();
-        if !seen.insert(id.clone()) { errors.push(format!("SCV-E007: повтор идентификатора в SC_ID_REGISTRY.md: {}",id)); }
-        if !REGISTRY_STATUSES.contains(&status.as_str()) { errors.push(format!("SCV-E007: недопустимый статус реестра '{}' для {}",status,id)); }
-        statuses.insert(id,status);
+        if cells.len() >= 2 && cells[0] == "Идентификатор" && cells[1] == "Статус" {
+            in_table = true;
+            found_table = true;
+            continue;
+        }
+        if !in_table { continue; }
+        if trimmed.is_empty() { in_table = false; continue; }
+        if !trimmed.starts_with('|') { in_table = false; continue; }
+        if is_separator_row(&cells) { continue; }
+        if cells.len() != 6 {
+            errors.push(format!("SCV-E007 SC_ID_REGISTRY.md:{}: строка реестра должна содержать ровно 6 колонок", line_no + 1));
+            continue;
+        }
+        let id = cells[0].clone();
+        let status = cells[1].clone();
+        if !id.starts_with("SC-") {
+            errors.push(format!("SCV-E007 SC_ID_REGISTRY.md:{}: строка реестра не содержит корректный SC-ID", line_no + 1));
+            continue;
+        }
+        if !seen.insert(id.clone()) {
+            errors.push(format!("SCV-E007: повтор идентификатора в SC_ID_REGISTRY.md: {}", id));
+        }
+        if !REGISTRY_STATUSES.contains(&status.as_str()) {
+            errors.push(format!("SCV-E007: недопустимый статус реестра '{}' для {}", status, id));
+        }
+        statuses.insert(id, status);
     }
-    if statuses.is_empty() { errors.push("SCV-E007: SC_ID_REGISTRY.md не содержит записей".to_string()); }
+
+    if !found_table || statuses.is_empty() {
+        errors.push("SCV-E007: таблица SC_ID_REGISTRY.md отсутствует или не содержит записей".to_string());
+    }
     for id in indexed {
         match statuses.get(id) {
-            Some(status) if status=="ACTIVE" => {},
-            Some(status) => errors.push(format!("SCV-E007: индексированный документ {} имеет статус реестра {}, ожидался ACTIVE",id,status)),
-            None => errors.push(format!("SCV-E007: {} отсутствует в SC_ID_REGISTRY.md",id))
+            Some(status) if status == "ACTIVE" => {}
+            Some(status) => errors.push(format!("SCV-E007: индексированный документ {} имеет статус реестра {}, ожидался ACTIVE", id, status)),
+            None => errors.push(format!("SCV-E007: {} отсутствует в SC_ID_REGISTRY.md", id)),
         }
     }
-    for (id,status) in &statuses {
-        if status=="ACTIVE" && !indexed.contains(id) { errors.push(format!("SCV-E007: {} имеет ACTIVE в реестре, но отсутствует в DOCUMENT_INDEX.md",id)); }
+    for (id, status) in &statuses {
+        if status == "ACTIVE" && !indexed.contains(id) {
+            errors.push(format!("SCV-E007: {} имеет ACTIVE в реестре, но отсутствует в DOCUMENT_INDEX.md", id));
+        }
     }
 }
 fn validate_translations(index: &str, root: &Path, errors: &mut Vec<String>) {
     let mut seen = BTreeSet::new();
-    for (line_no,line) in index.lines().enumerate() {
-        let cells=table_cells(line);
-        if cells.is_empty() || cells[0]=="Идентификатор" || is_separator_row(&cells) { continue; }
-        if cells[0]=="—" || cells[0].is_empty() || !cells[0].starts_with("SC-") { continue; }
-        if cells.len()!=7 { errors.push(format!("SCV-E008 TRANSLATION_INDEX.md:{}: строка перевода должна содержать ровно 7 колонок",line_no+1)); continue; }
-        let id=cells[0].clone();
-        if !seen.insert((id.clone(),cells[3].clone(),cells[4].clone())) { errors.push(format!("SCV-E008: повтор записи перевода для {}",id)); }
-        let sha=cells[2].trim();
-        let valid_sha=(sha.len()==40 || sha.len()==64) && sha.chars().all(|ch| ch.is_ascii_hexdigit());
-        if !valid_sha { errors.push(format!("SCV-E008: {}: SHA исходного русского снимка отсутствует или имеет неверный формат",id)); }
-        if cells[1].is_empty() || cells[3].is_empty() || cells[4].is_empty() { errors.push(format!("SCV-E008: {}: не заполнены обязательные поля перевода",id)); }
-        if !TRANSLATION_STATUSES.contains(&cells[5].as_str()) { errors.push(format!("SCV-E008: {}: неизвестный статус перевода '{}'",id,cells[5])); }
+    let mut in_table = false;
+    let mut found_table = false;
+
+    for (line_no, line) in index.lines().enumerate() {
+        let trimmed = line.trim();
+        let cells = table_cells(line);
+        if cells.len() >= 2 && cells[0] == "Идентификатор" && cells[1] == "Версия оригинала" {
+            in_table = true;
+            found_table = true;
+            continue;
+        }
+        if !in_table { continue; }
+        if trimmed.is_empty() { in_table = false; continue; }
+        if !trimmed.starts_with('|') { in_table = false; continue; }
+        if is_separator_row(&cells) { continue; }
+        if cells.len() != 7 {
+            errors.push(format!("SCV-E008 TRANSLATION_INDEX.md:{}: строка перевода должна содержать ровно 7 колонок", line_no + 1));
+            continue;
+        }
+        if cells[0] == "—" { continue; }
+        let id = cells[0].clone();
+        if !id.starts_with("SC-") {
+            errors.push(format!("SCV-E008 TRANSLATION_INDEX.md:{}: запись перевода не содержит корректный SC-ID", line_no + 1));
+            continue;
+        }
+        if !seen.insert((id.clone(), cells[3].clone(), cells[4].clone())) {
+            errors.push(format!("SCV-E008: повтор записи перевода для {}", id));
+        }
+        let sha = cells[2].trim();
+        let valid_sha = (sha.len() == 40 || sha.len() == 64) && sha.chars().all(|ch| ch.is_ascii_hexdigit());
+        if !valid_sha {
+            errors.push(format!("SCV-E008: {}: SHA исходного русского снимка отсутствует или имеет неверный формат", id));
+        }
+        if cells[1].is_empty() || cells[3].is_empty() || cells[4].is_empty() {
+            errors.push(format!("SCV-E008: {}: не заполнены обязательные поля перевода", id));
+        }
+        if !TRANSLATION_STATUSES.contains(&cells[5].as_str()) {
+            errors.push(format!("SCV-E008: {}: неизвестный статус перевода '{}'", id, cells[5]));
+        }
         match link_target(&cells[6]) {
             Some(target) if !target.is_empty() => {
-                let p=decode_path(target.split(['#','?']).next().unwrap_or(""));
-                if !p.is_empty() && !root.join(p).exists() { errors.push(format!("SCV-E008: {}: файл перевода не найден: {}",id,target)); }
-            },
-            _ => errors.push(format!("SCV-E008: {}: отсутствует ссылка на перевод",id))
+                let path = decode_path(target.split(['#', '?']).next().unwrap_or(""));
+                if !path.is_empty() && !root.join(path).exists() {
+                    errors.push(format!("SCV-E008: {}: файл перевода не найден: {}", id, target));
+                }
+            }
+            _ => errors.push(format!("SCV-E008: {}: отсутствует ссылка на перевод", id)),
         }
+    }
+    if !found_table {
+        errors.push("SCV-E008: таблица TRANSLATION_INDEX.md отсутствует".to_string());
     }
 }
 fn collect_markdown(root: &Path) -> Vec<PathBuf> {
