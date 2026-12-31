@@ -21,15 +21,15 @@ jobs:
       - name: Install stable Rust
         uses: dtolnay/rust-toolchain@stable
         with:
-          components: rustfmt
+          components: clippy
 
-      - name: Check formatting
-        working-directory: tools/sc-validator
-        run: cargo fmt --all -- --check
-
-      - name: Run validator tests
+      - name: Run validator unit tests
         working-directory: tools/sc-validator
         run: cargo test --locked
+
+      - name: Run Clippy without warnings
+        working-directory: tools/sc-validator
+        run: cargo clippy --locked --all-targets -- -D warnings
 
       - name: Validate repository
         working-directory: tools/sc-validator
