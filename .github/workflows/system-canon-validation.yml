@@ -1,0 +1,36 @@
+name: System Canon Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate normative repository integrity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install stable Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+
+      - name: Check formatting
+        working-directory: tools/sc-validator
+        run: cargo fmt --all -- --check
+
+      - name: Run validator tests
+        working-directory: tools/sc-validator
+        run: cargo test --locked
+
+      - name: Validate repository
+        working-directory: tools/sc-validator
+        run: cargo run --locked --release -- ../..
