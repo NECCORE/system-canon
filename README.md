@@ -69,6 +69,7 @@ system-canon/
 - [Шаблон обратной связи по System Canon](SYSTEM_CANON_FEEDBACK_TEMPLATE.md)
 - [Текущий статус маяка System Canon](MAIAK_STATUS.md)
 - [Исторический снимок маяка](MAIAK.md), не использовать как текущее состояние
+- [Предлагаемая редакция SC-023 версии 0.2.0](proposals/SC-023-v0.2.0.md), не имеет нормативной силы
 - [Шаблон операционного маяка MAIAK-001](MAIAK_TEMPLATE.md)
 - [Индекс документов](DOCUMENT_INDEX.md)
 - [Реестр идентификаторов](SC_ID_REGISTRY.md)
