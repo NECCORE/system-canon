@@ -103,10 +103,12 @@ fn parse_metadata(content: &str) -> (BTreeMap<String,String>, Vec<String>) {
     let mut values = BTreeMap::new();
     let mut errors = Vec::new();
     let mut in_fence = false;
+    let mut header_closed = false;
     for (line_no,line) in content.lines().enumerate() {
         let trimmed = line.trim();
         if is_fence(trimmed) { in_fence = !in_fence; continue; }
         if in_fence { continue; }
+        if trimmed == "---" { header_closed = true; continue; }
         for key in ["Идентификатор документа","Идентификатор","Статус документа","Статус","Версия"] {
             let prefix = format!("**{}:**",key);
             if let Some(value) = trimmed.strip_prefix(&prefix) {
@@ -116,12 +118,29 @@ fn parse_metadata(content: &str) -> (BTreeMap<String,String>, Vec<String>) {
                     "Версия" => "version",
                     _ => unreachable!()
                 };
-                if values.contains_key(canonical) { errors.push(format!("SCV-E005: повтор метаданных '{}' в строке {}",canonical,line_no+1)); }
-                else { values.insert(canonical.to_string(),value.trim().to_string()); }
+                if header_closed {
+                    errors.push(format!("SCV-E005: метаданные '{}' находятся вне заголовка, строка {}",canonical,line_no+1));
+                } else if values.contains_key(canonical) {
+                    errors.push(format!("SCV-E005: повтор метаданных '{}' в строке {}",canonical,line_no+1));
+                } else {
+                    values.insert(canonical.to_string(),value.trim().to_string());
+                }
             }
         }
     }
     (values,errors)
+}
+fn has_required_heading(content: &str) -> bool {
+    let mut in_fence = false;
+    for line in content.lines() {
+        let trimmed = line.trim();
+        if is_fence(trimmed) { in_fence = !in_fence; continue; }
+        if in_fence { continue; }
+        if trimmed.starts_with('#') && trimmed.trim_start_matches('#').trim() == "ЧЕМ НЕ ЯВЛЯЕТСЯ" {
+            return true;
+        }
+    }
+    false
 }
 fn validate_registry(registry: &str, indexed: &BTreeSet<String>, errors: &mut Vec<String>) {
     let mut seen = BTreeSet::new();
@@ -340,7 +359,7 @@ fn run(root:&Path)->Result<usize,Vec<String>> {
         if metadata.get("id").map(String::as_str)!=Some(entry.id.as_str()){errors.push(format!("SCV-E005: {}: ID заголовочных метаданных не совпадает с индексом",entry.path));}
         if metadata.get("status").map(String::as_str)!=Some(entry.status.as_str()){errors.push(format!("SCV-E005: {}: статус заголовочных метаданных не совпадает с индексом",entry.path));}
         if metadata.get("version").map(String::as_str)!=Some(entry.version.as_str()){errors.push(format!("SCV-E005: {}: версия заголовочных метаданных не совпадает с индексом",entry.path));}
-        if !content.contains("ЧЕМ НЕ ЯВЛЯЕТСЯ"){errors.push(format!("SCV-E006: {}: отсутствует обязательный раздел «ЧЕМ НЕ ЯВЛЯЕТСЯ»",entry.path));}
+        if !has_required_heading(&content){errors.push(format!("SCV-E006: {}: отсутствует обязательный заголовок раздела «ЧЕМ НЕ ЯВЛЯЕТСЯ»",entry.path));}
     }
     let mut disk_ids=BTreeSet::new();
     for path in collect_markdown(&root.join("docs")) {
